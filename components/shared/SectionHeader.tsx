@@ -8,8 +8,9 @@ export default function SectionHeader({
   return (
     <div>
       <h1 className='gradient-txt flex items-center text-2xl font-semibold'>
-        {'//ㅤ'}
-        <span className='line-clamp-2 min-w-0'>{title ?? '//'}</span>
+        <span className='line-clamp-2 min-w-0'>
+          {title ? `// ${title}` : '//'}
+        </span>
       </h1>
       <p className='text-foreground-lite line-clamp-2 min-w-0'>
         {subtitle ?? '//'}
