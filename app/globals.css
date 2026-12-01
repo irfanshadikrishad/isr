@@ -6,6 +6,7 @@
   --primary: #b25645;
   --primary-dark: #9e4535;
   --secondary: #101010;
+  --foreground-lite: #f0f0f0;
 }
 
 @theme inline {
@@ -15,6 +16,7 @@
   --color-secondary: var(--secondary);
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
+  --color-foreground-lite: var(--foreground-lite);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -24,6 +26,7 @@
     --primary: #b25645;
     --primary-dark: #9e4535;
     --secondary: #101010;
+    --foreground-lite: #807979;
   }
 }
 
@@ -42,4 +45,30 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.gradient-txt {
+  background: linear-gradient(60deg, var(--primary), var(--primary-dark));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-btn {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  transition: all 200ms ease;
+}
+
+.gradient-btn:hover {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  filter: brightness(1.1);
+}
+
+.gradient-btn:active {
+  transform: scale(0.98);
+}
+
+.gradient-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

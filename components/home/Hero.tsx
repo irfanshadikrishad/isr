@@ -1,13 +1,13 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 
 export default function Hero() {
   return (
-    <section className='mx-auto w-full max-w-3xl px-4 lowercase md:px-0'>
-      <div className='flex flex-col items-start py-30 text-left'>
+    <section className='mx-auto w-full max-w-3xl px-4 md:px-0'>
+      <div className='flex flex-col items-start pt-30 pb-15 text-left'>
         <p className='mb-5 text-sm'>Full-Stack Engineer • Web & Apps</p>
         <h1 className='text-left text-5xl font-bold'>
-          Idea to production,
+          Idea to <span className='gradient-txt'>production</span>,
           <br />
           handled end-to-end.
         </h1>
@@ -18,9 +18,9 @@ export default function Hero() {
         <div className='mt-10 flex items-center gap-4'>
           <Link
             href='/contact'
-            className='bg-primary text-background hover:bg-primary-dark flex items-center gap-2 rounded-sm px-5 py-1'
+            className='gradient-btn text-background hover:bg-primary-dark flex items-center gap-2 rounded-sm px-5 py-1'
           >
-            let&apos;s talk <ArrowUpRight size={20} />
+            let&apos;s talk <ChevronRight size={20} />
           </Link>
           <Link
             href='/projects'
