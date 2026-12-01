@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useId, useState } from 'react'
 
 const NAV_LINKS = [
+  { href: '/projects', label: 'projects' },
   { href: '/services', label: 'services' },
   { href: '/blog', label: 'blogs' },
   { href: '/about', label: 'about' },
@@ -55,7 +56,7 @@ export default function Navbar() {
 
   return (
     <nav aria-label='Primary' className='bg-secondary sticky top-0 z-50 w-full'>
-      <div className='mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-4'>
+      <div className='mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-4 md:px-0'>
         <Link href='/' aria-label='Home' onClick={closeMenu}>
           <Image
             src='/isr.svg'
@@ -75,9 +76,7 @@ export default function Navbar() {
                 <Link
                   href={href}
                   aria-current={active ? 'page' : undefined}
-                  className={
-                    active ? 'border-b-primary border-b-2 py-1' : undefined
-                  }
+                  className={`hover:text-primary ${active ? 'border-b-primary text-primary border-b-2 py-1' : undefined}`}
                 >
                   {label}
                 </Link>
@@ -115,7 +114,7 @@ export default function Navbar() {
                   href={href}
                   onClick={closeMenu}
                   aria-current={active ? 'page' : undefined}
-                  className={`block py-3 ${active ? 'underline underline-offset-4' : ''}`}
+                  className={`hover:text-primary block py-3 ${active ? 'underline underline-offset-4' : ''}`}
                 >
                   {label}
                 </Link>

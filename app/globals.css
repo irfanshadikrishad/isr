@@ -4,6 +4,7 @@
   --background: #f5f5f5;
   --foreground: #171717;
   --primary: #b25645;
+  --primary-dark: #9e4535;
   --secondary: #101010;
 }
 
@@ -13,6 +14,7 @@
   --font-poppins: var(--font-poppins);
   --color-secondary: var(--secondary);
   --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +22,19 @@
     --background: #0a0a0a;
     --foreground: #bdbdbd;
     --primary: #b25645;
+    --primary-dark: #9e4535;
     --secondary: #101010;
+  }
+}
+
+@layer base {
+  ::selection {
+    background-color: color-mix(
+      in oklab,
+      var(--color-primary) 35%,
+      transparent
+    );
+    color: inherit;
   }
 }
 
@@ -28,8 +42,4 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-}
-
-a:hover {
-  color: var(--primary);
 }
