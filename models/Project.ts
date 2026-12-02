@@ -1,10 +1,11 @@
+import { PROJECT_LINK_TYPES } from '@/types/projects'
 import { Schema, model, models } from 'mongoose'
 
 const linkSchema = new Schema({
   type: {
     type: String,
     required: true,
-    enum: ['website', 'github', 'play-store'],
+    enum: PROJECT_LINK_TYPES,
   },
   url: { type: String, required: true },
 })

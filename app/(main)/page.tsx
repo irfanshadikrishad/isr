@@ -1,10 +1,11 @@
 import Hero from '@/components/home/Hero'
 import RecentProjects from '@/components/home/RecentProjects'
+import Loader from '@/components/shared/Loader'
 import { Suspense } from 'react'
 
 export default function Home() {
   return (
-    <Suspense fallback={<p>Loading...</p>}>
+    <Suspense fallback={<Loader />}>
       <Hero />
       <RecentProjects />
     </Suspense>

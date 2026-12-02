@@ -1,7 +1,8 @@
+import ProjectCard from '@/components/home/ProjectCard'
 import SectionTitle from '@/components/shared/SectionHeader'
 import { connect_database } from '@/lib/database'
 import Project from '@/models/Project'
-import Image from 'next/image'
+import { ProjectTypes } from '@/types/projects'
 import { connection } from 'next/server'
 
 export default async function RecentProjects() {
@@ -12,33 +13,36 @@ export default async function RecentProjects() {
     .limit(6)
     .lean()
 
+  const left_column_projects: ProjectTypes[] = []
+  const right_column_projects: ProjectTypes[] = []
+
+  projects.forEach((project, index) => {
+    if (index % 2 === 0) {
+      left_column_projects.push(project) // even index → LEFT
+    } else {
+      right_column_projects.push(project) // odd index → RIGHT
+    }
+  })
+
   return (
     <section className='mx-auto w-full max-w-3xl px-4 py-15 md:px-0'>
       <SectionTitle
+        id='projects'
         title='Check out my recent works'
         subtitle='Building sustainable solutions'
       />
-      <section className='grid grid-cols-3 gap-4 pt-4'>
-        {projects.length > 0 &&
-          projects.map((p) => {
-            return (
-              <article key={p.id} className='bg-secondary rounded-md'>
-                <Image
-                  src={p.imageSrc}
-                  alt={p.imageAlt}
-                  width={250}
-                  height={250}
-                />
-                <div className='p-4'>
-                  <h2 className='line-clamp-2'>{p.title}</h2>
-                  <p className='text-foreground-lite line-clamp-2 text-sm'>
-                    {p.subTitle}
-                  </p>
-                </div>
-              </article>
-            )
-          })}
-      </section>
+      <div className='mt-5 grid max-w-3xl grid-cols-1 gap-12 md:grid-cols-2'>
+        <div className='space-y-12'>
+          {left_column_projects.map((project) => (
+            <ProjectCard key={project._id} project={project} />
+          ))}
+        </div>
+        <div className='space-y-12 md:mt-25'>
+          {right_column_projects.map((project) => (
+            <ProjectCard key={project._id} project={project} />
+          ))}
+        </div>
+      </div>
     </section>
   )
 }

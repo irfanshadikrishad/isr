@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
       {
         hostname: 'i.ibb.co.com',
       },
+      { hostname: 'ik.imagekit.io' },
     ],
   },
   experimental: {
