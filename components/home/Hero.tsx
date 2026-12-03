@@ -1,5 +1,5 @@
-import { ArrowUpRight, Box } from 'lucide-react'
-import LinkButton from '../shared/LinkButton'
+import LinkButton from '@/components/shared/LinkButton'
+import { ArrowUpRight } from 'lucide-react'
 
 export default function Hero() {
   return (
@@ -18,13 +18,13 @@ export default function Hero() {
         <div className='mt-10 flex items-center gap-4'>
           <LinkButton
             icon={ArrowUpRight}
-            iconPosition='left'
+            iconPosition='right'
             link='/contact'
             title='lets-talk'
           />
           <LinkButton
-            icon={Box}
-            iconPosition='left'
+            icon={ArrowUpRight}
+            iconPosition='right'
             link='/contact'
             title='view-my-work'
             v2

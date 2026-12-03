@@ -1,7 +1,3 @@
-import { Logger } from '@irfanshadikrishad/logger'
-
-const log = Logger.child('links')
-
 /**
  * Check if a link is valid
  *
@@ -13,8 +9,7 @@ export function is_valid_link(link: string): boolean {
   try {
     const url = new URL(link)
     return url.protocol === 'http:' || url.protocol === 'https:'
-  } catch (error) {
-    log.ERROR(`Invalid link: ${link} | ${(error as Error).message}`)
+  } catch {
     return false
   }
 }
@@ -35,8 +30,7 @@ export function add_utm_source(link: string): string {
     const url = new URL(link)
     url.searchParams.set('utm_source', 'irfanshadikrishad.dev')
     return url.toString()
-  } catch (error) {
-    log.ERROR(`${(error as Error).message}`)
+  } catch {
     return link
   }
 }
