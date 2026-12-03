@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     agentFeedback: false,
+    agentUpgrade: false,
   },
   cacheComponents: true,
   partialPrefetching: true,
@@ -22,6 +23,8 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  allowedDevOrigins: ['192.168.0.102'],
+  agentRules: false,
 }
 
 export default nextConfig

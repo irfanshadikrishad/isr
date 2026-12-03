@@ -21,13 +21,14 @@ const isActivePath = (pathname: string | null, href: string): boolean =>
   !!pathname && (pathname === href || pathname.startsWith(`${href}/`))
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false)
-  const [prevPathname, setPrevPathname] = useState(usePathname())
   const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const [prevPathname, setPrevPathname] = useState(pathname)
   const menuId = useId()
 
   const closeMenu = useCallback(() => setOpen(false), [])
 
+  // Close the menu on route change
   if (pathname !== prevPathname) {
     setPrevPathname(pathname)
     setOpen(false)
@@ -76,7 +77,7 @@ export default function Navbar() {
                 <Link
                   href={href}
                   aria-current={active ? 'page' : undefined}
-                  className={`hover:text-primary ${active ? 'border-b-primary text-primary border-b-2 py-1' : undefined}`}
+                  className={`hover:text-primary ${active ? 'border-b-primary text-primary border-b-2 py-1' : ''}`}
                 >
                   {label}
                 </Link>
@@ -102,26 +103,28 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <ul
-          id={menuId}
-          className='bg-secondary mx-auto flex w-full max-w-3xl flex-col border-t border-current/10 px-4 pb-3 sm:hidden'
-        >
-          {NAV_LINKS.map(({ href, label }) => {
-            const active = isActivePath(pathname, href)
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  onClick={closeMenu}
-                  aria-current={active ? 'page' : undefined}
-                  className={`hover:text-primary block py-3 ${active ? 'underline underline-offset-4' : ''}`}
-                >
-                  {label}
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
+        <div className='bg-secondary absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-b border-current/10 shadow-lg sm:hidden'>
+          <ul
+            id={menuId}
+            className='mx-auto flex w-full max-w-3xl flex-col px-4 pb-3'
+          >
+            {NAV_LINKS.map(({ href, label }) => {
+              const active = isActivePath(pathname, href)
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    onClick={closeMenu}
+                    aria-current={active ? 'page' : undefined}
+                    className={`hover:text-primary block py-3 ${active ? 'underline underline-offset-4' : ''}`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       )}
     </nav>
   )
