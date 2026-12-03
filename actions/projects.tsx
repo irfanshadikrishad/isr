@@ -6,7 +6,7 @@ import Project from '@/models/Project'
 import type { ProjectTypes } from '@/types/projects'
 import type { ReactNode } from 'react'
 
-const PAGE_SIZE = 4 // keep even so the left/right alternation stays consistent across pages
+const PAGE_SIZE = 4
 const CURSOR_PATTERN = /^\d{1,5}$/ // opaque to the client; here it's the number of items already loaded
 
 function parse_offset(cursor: string | null): number {
