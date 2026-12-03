@@ -18,8 +18,6 @@ export default function LinkButton({
   iconPosition = 'left',
   internal = false,
 }: Props) {
-  console.log(link, title)
-
   return (
     <Link
       href={link}

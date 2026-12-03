@@ -1,11 +1,12 @@
+import Footer from '@/components/nav/Footer'
 import Navbar from '@/components/nav/Navbar'
 import Image from 'next/image'
 
 export default function NotFound() {
   return (
-    <>
+    <div className='flex min-h-dvh flex-col'>
       <Navbar />
-      <section className='flex min-h-[90vh] min-w-[100vw] flex-col items-center justify-center text-center'>
+      <section className='flex flex-1 flex-col items-center justify-center text-center'>
         <Image
           src='/isr.svg'
           alt='isr logo'
@@ -16,6 +17,7 @@ export default function NotFound() {
         />
         <h1 className='mt-3'>not found</h1>
       </section>
-    </>
+      <Footer />
+    </div>
   )
 }
