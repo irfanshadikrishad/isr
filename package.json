@@ -12,6 +12,7 @@
     "type-check": "next typegen && tsc --noEmit"
   },
   "private": true,
+  "type": "module",
   "prettier": "@irfanshadikrishad/prettier",
   "dependencies": {
     "@irfanshadikrishad/logger": "^1.0.0",
