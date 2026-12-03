@@ -18,13 +18,14 @@ export default function Hero() {
         <div className='mt-10 flex items-center gap-4'>
           <Link
             href='/contact'
-            className='gradient-btn text-background hover:bg-primary-dark flex items-center gap-2 rounded-sm px-5 py-1'
+            className='gradient-btn text-background hover:bg-primary-dark inline-flex items-center justify-center gap-1.5 rounded-sm px-4 py-1.5 text-sm lowercase'
           >
-            let&apos;s talk <ChevronRight size={20} />
+            <span>let&apos;s talk</span>
+            <ChevronRight size={16} strokeWidth={2.5} className='shrink-0' />
           </Link>
           <Link
             href='/projects'
-            className='hover:text-primary flex items-center gap-2'
+            className='gradient-txt hover:text-primary-dark flex items-center gap-2'
           >
             view my work
           </Link>

@@ -1,3 +1,4 @@
+import Website from '@/components/shared/Website'
 import { ProjectTypes } from '@/types/projects'
 import { Check } from 'lucide-react'
 import Image from 'next/image'
@@ -22,7 +23,7 @@ export default function ProjectCard({ project }: { project: ProjectTypes }) {
         <p className='text-foreground-lite line-clamp-2 text-sm'>
           {project.subTitle}
         </p>
-        <ul className='mt-2 space-y-2 text-sm'>
+        <ul className='mt-2 text-sm'>
           {project.achivements.length > 0 &&
             project.achivements.map((achievement: string, index: number) => (
               <li key={index} className='flex items-start gap-2'>
@@ -33,6 +34,12 @@ export default function ProjectCard({ project }: { project: ProjectTypes }) {
               </li>
             ))}
         </ul>
+        <div className='mt-4 flex items-center gap-1'>
+          {project.links.length > 0 &&
+            project.links.map(({ type, url }, idx: number) => {
+              return <Website key={idx} type={type} link={url} v2 />
+            })}
+        </div>
       </div>
     </article>
   )
