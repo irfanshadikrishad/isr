@@ -27,6 +27,8 @@ const projectSchema = new Schema(
   { timestamps: true }
 )
 
+projectSchema.index({ createdAt: -1, _id: -1 })
+
 const Project = models?.Project || model('Project', projectSchema)
 
 export default Project

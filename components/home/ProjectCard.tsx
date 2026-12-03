@@ -1,6 +1,7 @@
-import Website from '@/components/shared/Website'
+import LinkButton from '@/components/shared/LinkButton'
 import { ProjectTypes } from '@/types/projects'
-import { Check } from 'lucide-react'
+import { add_utm_source } from '@/utils/links'
+import { Check, Globe, Play } from 'lucide-react'
 import Image from 'next/image'
 
 export default function ProjectCard({ project }: { project: ProjectTypes }) {
@@ -37,7 +38,16 @@ export default function ProjectCard({ project }: { project: ProjectTypes }) {
         <div className='mt-4 flex items-center gap-1'>
           {project.links.length > 0 &&
             project.links.map(({ type, url }, idx: number) => {
-              return <Website key={idx} type={type} link={url} v2 />
+              return (
+                <LinkButton
+                  key={idx}
+                  title={type}
+                  link={add_utm_source(url)}
+                  icon={type === 'website' ? Globe : Play}
+                  iconPosition='left'
+                  v2
+                />
+              )
             })}
         </div>
       </div>

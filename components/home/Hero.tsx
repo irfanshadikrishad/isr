@@ -1,5 +1,5 @@
-import { ChevronRight } from 'lucide-react'
-import Link from 'next/link'
+import { ArrowUpRight, Box } from 'lucide-react'
+import LinkButton from '../shared/LinkButton'
 
 export default function Hero() {
   return (
@@ -16,19 +16,19 @@ export default function Hero() {
           automated delivery, and monitoring from day one.
         </p>
         <div className='mt-10 flex items-center gap-4'>
-          <Link
-            href='/contact'
-            className='gradient-btn text-background hover:bg-primary-dark inline-flex items-center justify-center gap-1.5 rounded-sm px-4 py-1.5 text-sm lowercase'
-          >
-            <span>let&apos;s talk</span>
-            <ChevronRight size={16} strokeWidth={2.5} className='shrink-0' />
-          </Link>
-          <Link
-            href='/projects'
-            className='gradient-txt hover:text-primary-dark flex items-center gap-2'
-          >
-            view my work
-          </Link>
+          <LinkButton
+            icon={ArrowUpRight}
+            iconPosition='left'
+            link='/contact'
+            title='lets-talk'
+          />
+          <LinkButton
+            icon={Box}
+            iconPosition='left'
+            link='/contact'
+            title='view-my-work'
+            v2
+          />
         </div>
       </div>
     </section>
