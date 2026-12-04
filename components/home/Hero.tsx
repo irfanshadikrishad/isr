@@ -21,6 +21,7 @@ export default function Hero() {
             iconPosition='right'
             link='/contact'
             title='lets-talk'
+            internal
             v2
           />
           <LinkButton
@@ -28,6 +29,7 @@ export default function Hero() {
             iconPosition='right'
             link='/contact'
             title='view-my-work'
+            internal
             v2
           />
         </div>

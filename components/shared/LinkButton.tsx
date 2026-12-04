@@ -1,3 +1,4 @@
+import { add_utm_source } from '@/utils/links'
 import { type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 
@@ -20,7 +21,7 @@ export default function LinkButton({
 }: Props) {
   return (
     <Link
-      href={link}
+      href={internal ? link : add_utm_source(link)}
       target={internal ? '_self' : '_blank'}
       rel='noopener noreferrer'
       className={`inline-flex items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm lowercase ${
