@@ -2,6 +2,7 @@ import Hero from '@/components/home/Hero'
 import Process from '@/components/home/Process'
 import RecentProjects from '@/components/home/RecentProjects'
 import Services from '@/components/home/Services'
+import TechStack from '@/components/home/TechStack'
 import Loader from '@/components/shared/Loader'
 import { Suspense } from 'react'
 
@@ -12,6 +13,7 @@ export default function Home() {
       <RecentProjects />
       <Services />
       <Process />
+      <TechStack />
     </Suspense>
   )
 }
