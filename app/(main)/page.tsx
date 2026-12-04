@@ -1,4 +1,5 @@
 import Hero from '@/components/home/Hero'
+import Process from '@/components/home/Process'
 import RecentProjects from '@/components/home/RecentProjects'
 import Services from '@/components/home/Services'
 import Loader from '@/components/shared/Loader'
@@ -10,6 +11,7 @@ export default function Home() {
       <Hero />
       <RecentProjects />
       <Services />
+      <Process />
     </Suspense>
   )
 }
