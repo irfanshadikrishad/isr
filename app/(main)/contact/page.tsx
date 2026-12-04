@@ -1,5 +1,5 @@
-import ComingSoon from '@/components/shared/ComingSoon'
+import Contact from '@/components/home/Contact'
 
-export default function Contact() {
-  return <ComingSoon />
+export default function ContactPage() {
+  return <Contact />
 }

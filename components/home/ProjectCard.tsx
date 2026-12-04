@@ -1,6 +1,5 @@
 import LinkButton from '@/components/shared/LinkButton'
 import { ProjectTypes } from '@/types/projects'
-import { add_utm_source } from '@/utils/links'
 import { Check, Globe, Play } from 'lucide-react'
 import Image from 'next/image'
 
@@ -42,7 +41,7 @@ export default function ProjectCard({ project }: { project: ProjectTypes }) {
                 <LinkButton
                   key={idx}
                   title={type}
-                  link={add_utm_source(url)}
+                  link={url}
                   icon={type === 'website' ? Globe : Play}
                   iconPosition='left'
                   v2

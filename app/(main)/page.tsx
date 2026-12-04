@@ -1,3 +1,4 @@
+import Contact from '@/components/home/Contact'
 import Hero from '@/components/home/Hero'
 import Process from '@/components/home/Process'
 import RecentProjects from '@/components/home/RecentProjects'
@@ -18,6 +19,7 @@ export default function Home() {
       <TechStack />
       <WhoAmI />
       <Testimonials />
+      <Contact />
     </Suspense>
   )
 }
