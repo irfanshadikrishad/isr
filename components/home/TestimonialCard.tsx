@@ -11,7 +11,6 @@ export default function TestimonialCard({
 }) {
   const {
     projectTitle,
-    projectLogoUrl,
     projectUrl,
     reviewerName,
     reviewerCompany,
