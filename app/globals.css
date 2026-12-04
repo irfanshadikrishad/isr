@@ -92,3 +92,7 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
 }
+
+.swiper-slide {
+  height: auto !important;
+}

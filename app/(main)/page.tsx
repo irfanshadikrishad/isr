@@ -3,6 +3,7 @@ import Process from '@/components/home/Process'
 import RecentProjects from '@/components/home/RecentProjects'
 import Services from '@/components/home/Services'
 import TechStack from '@/components/home/TechStack'
+import Testimonials from '@/components/home/Testimonials'
 import WhoAmI from '@/components/home/WhoAmI'
 import Loader from '@/components/shared/Loader'
 import { Suspense } from 'react'
@@ -16,6 +17,7 @@ export default function Home() {
       <Process />
       <TechStack />
       <WhoAmI />
+      <Testimonials />
     </Suspense>
   )
 }
