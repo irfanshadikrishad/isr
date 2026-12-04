@@ -1,5 +1,5 @@
-import ComingSoon from '@/components/shared/ComingSoon'
+import Services from '@/components/home/Services'
 
-export default function Services() {
-  return <ComingSoon />
+export default function ServicesPage() {
+  return <Services />
 }

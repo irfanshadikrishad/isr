@@ -1,5 +1,6 @@
 import Hero from '@/components/home/Hero'
 import RecentProjects from '@/components/home/RecentProjects'
+import Services from '@/components/home/Services'
 import Loader from '@/components/shared/Loader'
 import { Suspense } from 'react'
 
@@ -8,6 +9,7 @@ export default function Home() {
     <Suspense fallback={<Loader />}>
       <Hero />
       <RecentProjects />
+      <Services />
     </Suspense>
   )
 }
