@@ -5,7 +5,7 @@ import Link from 'next/link'
 export default function ServiceCard({ service }: { service: ServiceType }) {
   return (
     <div className='bg-secondary rounded-md p-4'>
-      <h2 className='text-md text-primary flex items-center gap-2 font-semibold'>
+      <h2 className='text-primary flex items-center gap-2 text-base font-semibold'>
         <DollarSign size={15} strokeWidth={3} />
         {service.title}
       </h2>
