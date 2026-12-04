@@ -21,6 +21,7 @@ export default function Hero() {
             iconPosition='right'
             link='/contact'
             title='lets-talk'
+            v2
           />
           <LinkButton
             icon={ArrowUpRight}
