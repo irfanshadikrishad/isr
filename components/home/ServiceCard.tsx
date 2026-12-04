@@ -1,13 +1,16 @@
 import { ServiceType } from '@/utils/services'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowUpRight, Check, DollarSign } from 'lucide-react'
 import Link from 'next/link'
 
 export default function ServiceCard({ service }: { service: ServiceType }) {
   return (
     <div className='bg-secondary rounded-md p-4'>
-      <h2 className='text-md text-primary font-semibold'>{service.title}</h2>
+      <h2 className='text-md text-primary flex items-center gap-2 font-semibold'>
+        <DollarSign size={15} strokeWidth={3} />
+        {service.title}
+      </h2>
       <p className='text-foreground-lite text-sm'>{service.subtitle}</p>
-      <p className='text-primary mt-2 font-semibold'>{service.price}</p>
+      <p className='text-primary mt-2 text-sm font-semibold'>{service.price}</p>
       <div className='mt-2'>
         {service.offers.map((offer, idx) => {
           return (

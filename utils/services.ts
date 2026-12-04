@@ -1,5 +1,5 @@
 export const MVP_SERVICES = [
-  'Market ready MVP delivered in 30-60 days.',
+  'Market ready MVP delivered in 3-4 weeks.',
   'Built to scale as your business grows.',
   '14 days post launch support.',
   'Full ownership of your product.',
