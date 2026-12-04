@@ -1,5 +1,5 @@
-import ComingSoon from '@/components/shared/ComingSoon'
+import WhoAmI from '@/components/home/WhoAmI'
 
 export default function About() {
-  return <ComingSoon />
+  return <WhoAmI />
 }
