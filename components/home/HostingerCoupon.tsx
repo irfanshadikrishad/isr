@@ -1,6 +1,6 @@
+import CopyButton from '@/components/shared/CopyButton'
+import LinkButton from '@/components/shared/LinkButton'
 import { ExternalLink } from 'lucide-react'
-import CopyButton from '../shared/CopyButton'
-import LinkButton from '../shared/LinkButton'
 
 const HOSTINGER_COUPON_CODE = 'SHADIK'
 const HOSTINGER_AFFILIATE_URL = 'https://www.hostinger.com?REFERRALCODE=SHADIK'
