@@ -7,7 +7,7 @@ export default function SectionHeader({
 }: {
   id: string
   title: string
-  subtitle: string
+  subtitle?: string
 }) {
   return (
     <div id={id}>
@@ -16,9 +16,9 @@ export default function SectionHeader({
           <Hash size={25} strokeWidth={3} className='text-primary' /> {title}
         </span>
       </h1>
-      <p className='text-foreground-lite line-clamp-2 min-w-0'>
-        {subtitle ?? '//'}
-      </p>
+      {subtitle && (
+        <p className='text-foreground-lite line-clamp-2 min-w-0'>{subtitle}</p>
+      )}
     </div>
   )
 }
