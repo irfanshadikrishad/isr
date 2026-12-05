@@ -1,5 +1,6 @@
 import NavLink from '@/components/nav/NavLink'
 import { add_utm_source } from '@/utils/links'
+import { CircleLetterC } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -49,9 +50,9 @@ export default function Footer() {
     <footer className='bg-secondary mt-auto py-10'>
       <section className='mx-auto max-w-3xl px-4 md:px-0'>
         <section className='grid grid-cols-3 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-y-4'>
-          <section className='col-span-3 md:col-span-1'>
+          <Link href='/' className='col-span-3 md:col-span-1'>
             <Image src='/isr.svg' alt='isr logo' width={30} height={20} />
-          </section>
+          </Link>
           {COLUMNS.map(({ title, links, nav, utm }) => (
             <section key={title} className='flex flex-col gap-1.5 md:gap-0'>
               <h2 className='text-primary font-semibold'>{title}</h2>
@@ -81,8 +82,10 @@ export default function Footer() {
             </section>
           ))}
         </section>
-        <p className='text-foreground-lite pt-10 text-center text-sm'>
-          Copyright © 2026 | Irfan Shadik Rishad
+        <p className='text-foreground-lite flex flex-wrap items-center justify-center gap-1 pt-10 text-center text-sm'>
+          <span>Copyright</span>
+          <CircleLetterC size={15} className='text-primary shrink-0' />
+          <span>2026 | Irfan Shadik Rishad</span>
         </p>
       </section>
     </footer>

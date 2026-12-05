@@ -1,8 +1,29 @@
 # Irfan Shadik Rishad
-> Irfan Shadik Rishad has been building software since 2018, across startups and established companies. His focus is mobile apps and web products, and He take work from architecture through deployment and monitoring.
+Irfan Shadik Rishad is a Software Engineer, full-time freelancer, and open-source developer based in Sylhet, Bangladesh.
+
+Base URL: https://irfanshadikrishad.dev
+
+## Core Focus
+
+Mobile applications, web solutions, DevSecOps, TypeScript/Node.js libraries, and browser extensions.
+
+## Websites & Apps
+
+- [t2sports](https://t2sports.store)
+- [Kavro](https://play.google.com/store/apps/details?id=uk.irfanshadikrishad.kavro)
+- [FileGoBrr](https://play.google.com/store/apps/details?id=uk.irfanshadikrishad.filegobrr)
+- [TicTacToe](https://play.google.com/store/apps/details?id=com.irfanshadikrishad.tictactoe)
+
+## Open-Source Packages
+
+- [@irfanshadikrishad/anilist](https://www.npmjs.com/package/@irfanshadikrishad/anilist)
+- [@irfanshadikrishad/goob](https://www.npmjs.com/package/@irfanshadikrishad/goob)
+- [@irfanshadikrishad/cipher](https://www.npmjs.com/package/@irfanshadikrishad/cipher)
+- [@irfanshadikrishad/logger](https://www.npmjs.com/package/@irfanshadikrishad/logger)
 
 ## Profiles
 
 - [GitHub](https://github.com/irfanshadikrishad): Open-source and personal projects.
 - [LinkedIn](https://www.linkedin.com/in/irfanshadikrishad/): Professional profile.
 - [YouTube](https://www.youtube.com/@irfanshadikrishad): Video content.
+- [NPM](https://www.npmjs.com/~irfanshadikrishad): NPM Packages
