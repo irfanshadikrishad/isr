@@ -19,7 +19,7 @@ const COLUMNS: readonly Column[] = [
       ['/', 'Home'],
       ['/projects', 'Projects'],
       ['/services', 'Services'],
-      ['/blog', 'Blogs'],
+      // ['/blog', 'Blogs'],
       ['/about', 'About'],
       ['/contact', 'Contact'],
     ],
