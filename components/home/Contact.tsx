@@ -4,7 +4,7 @@ import { AtSign, Webcam } from 'lucide-react'
 
 export default function Contact() {
   return (
-    <section className='relative mx-auto w-full max-w-3xl px-4 py-15 md:px-0'>
+    <section className='relative mx-auto w-full max-w-3xl px-4 pt-15 pb-30 md:px-0'>
       <SectionHeader
         id='contact'
         title='Have a project in mind?'

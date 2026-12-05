@@ -9,7 +9,7 @@ import { useCallback, useEffect, useId, useState } from 'react'
 const NAV_LINKS = [
   { href: '/projects', label: 'projects' },
   { href: '/services', label: 'services' },
-  { href: '/blog', label: 'blogs' },
+  // { href: '/blog', label: 'blogs' },
   { href: '/about', label: 'about' },
   { href: '/contact', label: 'contact' },
 ] as const
