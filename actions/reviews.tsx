@@ -13,8 +13,11 @@ const to_iso = (value: unknown): string => {
 }
 
 export async function get_reviews(): Promise<ReviewTypes[]> {
+  // Must stay OUTSIDE the try/catch: during prerender this rejects on purpose,
+  // and React needs to see that rejection instead of our catch block.
+  // added dec 5, 2026 because build gave prerender error — @irfanshadikrishad
+  await connection()
   try {
-    await connection()
     await connect_database()
     const docs = await Review.find().sort({ createdAt: -1 }).lean()
 
