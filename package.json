@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "scripts": {
     "build": "next build",
+    "bump:major": "npm version major -m \"chore(release): v%s\"",
+    "bump:minor": "npm version minor -m \"chore(release): v%s\"",
+    "bump:patch": "npm version patch -m \"chore(release): v%s\"",
     "create:super": "tsx --env-file=.env scripts/create-super.ts",
     "dev": "next dev -H 0.0.0.0",
     "format": "prettier ./ --write",
