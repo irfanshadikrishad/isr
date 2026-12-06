@@ -11,7 +11,7 @@ export function proxy(req: NextRequest) {
 
   // Optimistic check only: cookie presence. Real verification happens in the DAL.
   if (isProtected && !req.cookies.get(SESSION_COOKIE)?.value) {
-    return NextResponse.redirect(new URL('/login', req.nextUrl))
+    return NextResponse.redirect(new URL('/admin', req.nextUrl))
   }
   return NextResponse.next()
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { logoutAction } from '@/actions/auth'
-import { User } from '@/types/user'
+import type { SessionUser } from '@/types/user'
 import {
   createContext,
   use,
@@ -13,7 +13,7 @@ import {
 } from 'react'
 
 interface AuthContextValue {
-  userPromise: Promise<User | null>
+  userPromise: Promise<SessionUser | null>
   logout: () => void
   isPending: boolean
 }
@@ -21,7 +21,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | undefined>(undefined)
 
 interface AuthProviderProps {
-  userPromise: Promise<User | null>
+  userPromise: Promise<SessionUser | null>
   children: ReactNode
 }
 

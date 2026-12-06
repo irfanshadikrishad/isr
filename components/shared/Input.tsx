@@ -81,7 +81,7 @@ export default function Input({
       ) : null}
 
       {error ? (
-        <p id={errorId} role='alert' className='text-xs text-red-500'>
+        <p id={errorId} role='alert' className='text-primary text-xs'>
           {error}
         </p>
       ) : null}

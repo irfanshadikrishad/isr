@@ -1,11 +1,11 @@
+import { fetchUserByToken } from '@/lib/auth-backend'
 import { getSessionToken } from '@/lib/session'
-import { User } from '@/types/user'
+import { SessionUser } from '@/types/user'
 import { redirect } from 'next/navigation'
 import 'server-only'
-import { fetchUserByToken } from './auth-backend'
 
 /** Uncached: reads the cookie and verifies it against the backend. */
-async function loadUser(): Promise<User | null> {
+async function loadUser(): Promise<SessionUser | null> {
   const token = await getSessionToken()
   if (!token) return null
   return fetchUserByToken(token)
@@ -15,7 +15,7 @@ async function loadUser(): Promise<User | null> {
  * For rendering UI. `use cache: private` lets it read cookies() and keeps
  * the result in the browser only, never on the server. Thrown errors are not cached.
  */
-export async function getCurrentUser(): Promise<User | null> {
+export async function getCurrentUser(): Promise<SessionUser | null> {
   'use cache: private'
   return loadUser()
 }
@@ -24,8 +24,8 @@ export async function getCurrentUser(): Promise<User | null> {
  * For authorization: Server Actions, Route Handlers, protected pages.
  * Always fresh (never served from a cache).
  */
-export async function requireUser(): Promise<User> {
+export async function requireUser(): Promise<SessionUser> {
   const user = await loadUser()
-  if (!user) redirect('/login')
+  if (!user) redirect('/')
   return user
 }

@@ -1,9 +1,11 @@
+import Loader from '@/components/shared/Loader'
 import { AuthProvider } from '@/context/AuthContext'
 import { getCurrentUser } from '@/lib/dal'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
 import { Poppins } from 'next/font/google'
+import { Suspense } from 'react'
 import './globals.css'
 
 const poppins = Poppins({
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     >
       <body className='flex min-h-full flex-col'>
         <AuthProvider userPromise={userPromise}>
-          {children}
+          <Suspense fallback={<Loader />}>{children}</Suspense>
           <SpeedInsights />
           <Analytics />
         </AuthProvider>

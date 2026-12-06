@@ -1,5 +1,4 @@
-import Button from '@/components/shared/Button'
-import Input from '@/components/shared/Input'
+import AdminLoginForm from '@/components/admin/AdminLoginForm'
 import Image from 'next/image'
 
 export default function AdminLogin() {
@@ -12,21 +11,7 @@ export default function AdminLogin() {
         height={15}
         draggable='false'
       />
-      <Input
-        type='email'
-        label='email'
-        placeholder='user@irfanshadikrishad.dev'
-        containerClassName='w-full'
-        required
-      />
-      <Input
-        type='password'
-        label='password'
-        placeholder='********'
-        containerClassName='w-full'
-        required
-      />
-      <Button title='login' variant='secondary' fullWidth className='mt-1' />
+      <AdminLoginForm />
     </section>
   )
 }

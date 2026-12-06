@@ -1,10 +1,13 @@
-import { User } from '@/types/user'
+import { connect_database } from '@/lib/database'
+import User from '@/models/User'
+import { SessionUser } from '@/types/user'
+import { BCRYPT_COST, SESSION_MAX_AGE } from '@/utils/constants'
+import bcrypt from 'bcryptjs'
+import { jwtVerify, SignJWT } from 'jose'
+import { isValidObjectId } from 'mongoose'
+import { io } from 'next/cache'
 import 'server-only'
 
-const REQUEST_TIMEOUT_MS = 5_000
-const MAX_TOKEN_LENGTH = 4_096 // reject absurd input before it leaves the server
-
-/** Thrown for failures that are NOT "this token is invalid" (outage, timeout, bad response). */
 export class AuthBackendError extends Error {
   constructor(message: string) {
     super(message)
@@ -12,80 +15,113 @@ export class AuthBackendError extends Error {
   }
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
+const MIN_SECRET_LENGTH = 32
+
+function get_secret_key(): Uint8Array {
+  const secret = process.env.SESSION_SECRET
+  if (!secret || secret.length < MIN_SECRET_LENGTH) {
+    throw new AuthBackendError('SESSION_SECRET is missing or too short')
+  }
+  return new TextEncoder().encode(secret)
 }
 
-/** Maps the backend's `admin` object to the User shape, validating the essentials. */
-function toUser(admin: unknown): User | null {
-  if (!isRecord(admin)) return null
+const DUMMY_HASH = bcrypt.hashSync('dummy-password-for-timing', BCRYPT_COST)
 
-  const id = admin._id ?? admin.id
-  if (typeof id !== 'string' || id.length === 0) return null
-  if (typeof admin.email !== 'string') return null
+async function verify_password(plain: string, hash: string): Promise<boolean> {
+  try {
+    return await bcrypt.compare(plain, hash)
+  } catch {
+    return false
+  }
+}
 
-  // Narrow DTO: only pass what the UI needs. Never forward tokens or hashes.
-  return {
-    _id: id,
-    name: admin.name,
-    email: admin.email,
-    role: admin.role,
-    mail: admin.mail,
-    twoFactorEnabled: admin.twoFactorEnabled,
-    createdAt: admin.createdAt,
-    updatedAt: admin.updatedAt,
-  } as User // tighten once your User type is known
+async function sign_session_token(user_id: string): Promise<string> {
+  const now = Math.floor(Date.now() / 1000)
+  return new SignJWT({})
+    .setProtectedHeader({ alg: 'HS256' })
+    .setSubject(user_id)
+    .setIssuedAt(now)
+    .setExpirationTime(now + SESSION_MAX_AGE)
+    .sign(get_secret_key())
 }
 
 /**
- * Verifies a session token against the auth backend.
- *
- * @returns the user, or `null` if the token is missing, invalid or expired.
- * @throws AuthBackendError on timeouts, network errors, 5xx or malformed responses,
- *         so an outage is not mistaken for a logged-out user.
+ * Returns the user id from a valid, unexpired token, otherwise null.
  */
-export async function fetchUserByToken(token: string): Promise<User | null> {
-  if (!token || token.length > MAX_TOKEN_LENGTH) return null
+async function read_session_token(token: string): Promise<string | null> {
+  // jwtVerify reads the current time to check `exp`. Keep that read out of the
+  // prerender so it always runs at request time (no-op inside cache scopes).
+  await io()
 
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL
-  if (!baseUrl) {
-    throw new AuthBackendError('NEXT_PUBLIC_API_URL is not configured')
-  }
-
-  let response: Response
   try {
-    response = await fetch(new URL('/api/auth', baseUrl), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ token }),
-      cache: 'no-store', // per-user data must never be cached
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    const { payload } = await jwtVerify(token, get_secret_key(), {
+      algorithms: ['HS256'],
     })
+    return typeof payload.sub === 'string' ? payload.sub : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Verifies user credentials directly against the database.
+ * @returns a signed session token, or null if the credentials are wrong.
+ * @throws AuthBackendError if the database or configuration fails.
+ */
+export async function authenticateUser(
+  email: string,
+  password: string
+): Promise<string | null> {
+  try {
+    await connect_database()
+    const user = await User.findOne({ email }).select('+password').lean()
+    const hash =
+      user && typeof user.password === 'string' ? user.password : DUMMY_HASH
+    const valid = await verify_password(password, hash)
+
+    if (!user || !valid) return null
+    return await sign_session_token(String(user._id))
   } catch (error) {
-    // Never log the token itself
+    if (error instanceof AuthBackendError) throw error
     throw new AuthBackendError(
-      error instanceof Error
-        ? `Auth request failed: ${error.name}`
-        : 'Auth request failed'
+      error instanceof Error ? `Login failed: ${error.name}` : 'Login failed'
     )
   }
+}
 
-  // Invalid / expired / unknown token → logged out
-  if (response.status >= 400 && response.status < 500) return null
-  if (!response.ok) {
-    throw new AuthBackendError(`Auth backend responded ${response.status}`)
-  }
+/**
+ * Verifies a session token and loads the user it belongs to.
+ * @returns the user, or null if the token is invalid/expired or the user no longer exists.
+ * @throws AuthBackendError if the database or configuration fails.
+ */
+export async function fetchUserByToken(
+  token: string
+): Promise<SessionUser | null> {
+  if (!token || token.length > 4_096) return null
 
-  let body: unknown
+  const user_id = await read_session_token(token)
+  if (!user_id || !isValidObjectId(user_id)) return null
+
   try {
-    body = await response.json()
-  } catch {
-    throw new AuthBackendError('Auth backend returned invalid JSON')
-  }
+    await connect_database()
+    const user = await User.findById(user_id).lean()
+    if (!user) return null
 
-  if (!isRecord(body)) {
-    throw new AuthBackendError('Auth backend returned an unexpected payload')
+    return {
+      _id: String(user._id),
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      mail: user.mail ?? null,
+      twoFactorEnabled: Boolean(user.twoFactorEnabled),
+      createdAt: new Date(user.createdAt).toISOString(),
+      updatedAt: new Date(user.updatedAt).toISOString(),
+    } as SessionUser
+  } catch (error) {
+    throw new AuthBackendError(
+      error instanceof Error
+        ? `User lookup failed: ${error.name}`
+        : 'User lookup failed'
+    )
   }
-
-  return toUser(body.admin)
 }
