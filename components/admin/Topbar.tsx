@@ -1,6 +1,9 @@
 'use client'
 
+import { logoutAction } from '@/actions/auth'
+import Button from '@/components/shared/Button'
 import { NAV_ITEMS, is_active } from '@/utils/nav'
+import { SquareArrowRightExit } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 
 export function Topbar() {
@@ -12,6 +15,17 @@ export function Topbar() {
       <p className='text-foreground text-sm font-medium'>
         {current?.label ?? 'Admin'}
       </p>
+      <section>
+        <Button
+          title='logout'
+          icon={SquareArrowRightExit}
+          iconPosition='right'
+          variant='secondary'
+          onClick={() => {
+            logoutAction()
+          }}
+        />
+      </section>
     </header>
   )
 }
