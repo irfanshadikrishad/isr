@@ -3,10 +3,10 @@ import { Metadata } from 'next'
 import { Suspense } from 'react'
 
 export const metadata: Metadata = {
-  title: 'Login | Irfan Shadik Rishad',
+  title: 'Dashboard | Irfan Shadik Rishad',
   robots: { index: false, follow: false },
 }
 
-export default function AdminRootLayout({ children }: LayoutProps<'/'>) {
+export default function AdminDashboardLayout({ children }: LayoutProps<'/'>) {
   return <Suspense fallback={<Loader />}>{children}</Suspense>
 }
