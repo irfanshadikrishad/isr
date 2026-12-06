@@ -5,12 +5,12 @@ export default function SectionHeader({
   title,
   subtitle,
 }: {
-  id: string
+  id?: string
   title: string
   subtitle?: string
 }) {
   return (
-    <div id={id}>
+    <div id={id || undefined}>
       <h1 className='gradient-txt flex items-center text-2xl font-semibold'>
         <span className='line-clamp-2 flex min-w-0 items-center gap-2'>
           <Hash size={25} strokeWidth={3} className='text-primary' /> {title}
