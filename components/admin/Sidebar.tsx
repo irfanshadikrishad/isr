@@ -1,6 +1,7 @@
 'use client'
 
 import { NAV_ITEMS, is_active } from '@/utils/nav'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -10,7 +11,14 @@ export function Sidebar({ version }: { version: string }) {
   return (
     <aside className='bg-background border-foreground-lite/10 sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r md:flex'>
       <div className='text-primary border-foreground-lite/10 flex h-14 items-center border-b px-5 text-sm font-semibold'>
-        Admin
+        <Image
+          src='/isr.svg'
+          alt='isr'
+          width={25}
+          height={15}
+          draggable='false'
+          loading='eager'
+        />
       </div>
 
       <nav
