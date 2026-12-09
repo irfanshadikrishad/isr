@@ -1,4 +1,5 @@
 import SectionHeader from '@/components/shared/SectionHeader'
+import ToasterTest from '@/components/shared/ToasterTest'
 import { requireUser } from '@/lib/dal'
 import type { Metadata } from 'next'
 
@@ -10,6 +11,7 @@ export default async function AdminDashboard() {
   return (
     <section>
       <SectionHeader id='dashboard' title={`Welcome, ${user.name ?? ''}`} />
+      <ToasterTest />
     </section>
   )
 }
