@@ -96,3 +96,7 @@ body {
 .swiper-slide {
   height: auto !important;
 }
+
+.toast-promise[data-type='loading'] [data-content] {
+  color: var(--foreground-lite);
+}

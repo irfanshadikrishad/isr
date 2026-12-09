@@ -6,6 +6,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
 import { Poppins } from 'next/font/google'
 import { Suspense } from 'react'
+import { Toaster } from 'sonner'
 import './globals.css'
 
 const poppins = Poppins({
@@ -35,6 +36,15 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <SpeedInsights />
           <Analytics />
         </AuthProvider>
+        <Toaster
+          position='bottom-right'
+          duration={5000}
+          expand
+          richColors
+          toastOptions={{
+            style: { background: '#101010', border: '1px solid #80797910' },
+          }}
+        />
       </body>
     </html>
   )
