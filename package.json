@@ -1,6 +1,6 @@
 {
   "name": "isr",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "scripts": {
     "build": "next build",
     "bump:major": "npm version major -m \"chore(release): bump to v%s\"",
