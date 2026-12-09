@@ -29,3 +29,11 @@ export async function requireUser(): Promise<SessionUser> {
   if (!user) redirect('/')
   return user
 }
+
+/**
+ * For Route Handlers: the verified user, or null (no redirect).
+ * Throws AuthBackendError if the database or configuration fails.
+ */
+export async function getUserForRequest(): Promise<SessionUser | null> {
+  return loadUser()
+}
