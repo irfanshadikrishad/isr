@@ -1,4 +1,4 @@
-import { AuthBackendError, is_same_origin } from '@/lib/auth-backend'
+import { AuthBackendError } from '@/lib/auth-backend'
 import { getUserForRequest } from '@/lib/dal'
 import { connect_database } from '@/lib/database'
 import User from '@/models/User'
@@ -8,17 +8,11 @@ import {
   MAX_EMAIL_LENGTH,
   MAX_NAME_LENGTH,
 } from '@/utils/constants'
-import { NextResponse } from 'next/server'
-
-function reply(message: string, status: number) {
-  return NextResponse.json({ message }, { status })
-}
+import { is_same_origin, reply } from '@/utils/request'
 
 export async function POST(request: Request) {
-  // CSRF defense in depth
   if (!is_same_origin(request)) return reply('Forbidden', 403)
 
-  // Authenticate: the identity comes from the verified token, never from the body
   let user
   try {
     user = await getUserForRequest()
@@ -29,7 +23,6 @@ export async function POST(request: Request) {
   }
   if (!user) return reply('Unauthorized', 401)
 
-  // Parse a bounded JSON body
   if (!request.headers.get('content-type')?.includes('application/json')) {
     return reply('Unsupported content type', 415)
   }
@@ -45,7 +38,6 @@ export async function POST(request: Request) {
   if (typeof body !== 'object' || body === null)
     return reply('Invalid body', 400)
 
-  // Validate. Any `id` sent by the client is ignored on purpose.
   const { name: raw_name, email: raw_email } = body as Record<string, unknown>
   const name = typeof raw_name === 'string' ? raw_name.trim() : ''
   const email =
@@ -57,7 +49,6 @@ export async function POST(request: Request) {
     return reply('Enter a valid email address.', 400)
   }
 
-  // Update only whitelisted fields of the authenticated user
   try {
     await connect_database()
     const updated = await User.findByIdAndUpdate(
@@ -67,10 +58,7 @@ export async function POST(request: Request) {
     ).lean()
 
     if (!updated) return reply('Not found', 404)
-    return NextResponse.json(
-      { name: updated.name, email: updated.email },
-      { status: 200 }
-    )
+    return reply('Updated successfully', 200)
   } catch (error) {
     if (
       typeof error === 'object' &&
