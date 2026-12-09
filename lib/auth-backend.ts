@@ -7,10 +7,11 @@ import {
   SESSION_MIN_SECRET_LENGTH,
 } from '@/utils/constants'
 import bcrypt from 'bcryptjs'
-import { jwtVerify, SignJWT } from 'jose'
+import { SignJWT } from 'jose'
 import { isValidObjectId } from 'mongoose'
 import { io } from 'next/cache'
 import 'server-only'
+import { verify_session_jwt } from './jwt'
 
 export class AuthBackendError extends Error {
   constructor(message: string) {
@@ -66,18 +67,8 @@ async function sign_session_token(user_id: string): Promise<string> {
 export async function read_session_token(
   token: string
 ): Promise<string | null> {
-  // jwtVerify reads the current time to check `exp`. Keep that read out of the
-  // prerender so it always runs at request time (no-op inside cache scopes).
-  await io()
-
-  try {
-    const { payload } = await jwtVerify(token, get_secret_key(), {
-      algorithms: ['HS256'],
-    })
-    return typeof payload.sub === 'string' ? payload.sub : null
-  } catch {
-    return null
-  }
+  await io() // its for checking current time
+  return verify_session_jwt(token)
 }
 
 /**

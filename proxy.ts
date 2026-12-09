@@ -1,7 +1,11 @@
 import { SESSION_COOKIE } from '@/utils/constants'
 import { NextResponse, type NextRequest } from 'next/server'
+import { admin_gate } from './lib/admin-gate'
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
+  const redirect_response = await admin_gate(request)
+  if (redirect_response) return redirect_response
+
   const { pathname } = request.nextUrl
 
   if (pathname === '/admin' || pathname === '/admin/')

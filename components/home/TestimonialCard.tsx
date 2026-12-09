@@ -62,7 +62,7 @@ export default function TestimonialCard({
       </div>
 
       <div className='border-primary mt-auto border-l-2 pl-3 text-sm'>
-        <h1 className='font-medium'>{reviewerName}</h1>
+        <h1 className='font-medium capitalize'>{reviewerName}</h1>
         <h2 className='text-foreground-lite text-xs'>{reviewerCompany}</h2>
       </div>
     </div>
