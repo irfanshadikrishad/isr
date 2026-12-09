@@ -10,7 +10,6 @@ import bcrypt from 'bcryptjs'
 import { jwtVerify, SignJWT } from 'jose'
 import { isValidObjectId } from 'mongoose'
 import { io } from 'next/cache'
-import { NextResponse } from 'next/server'
 import 'server-only'
 
 export class AuthBackendError extends Error {
@@ -32,7 +31,18 @@ function get_secret_key(): Uint8Array {
 
 const DUMMY_HASH = bcrypt.hashSync('dummy-password-for-timing', BCRYPT_COST)
 
-async function verify_password(plain: string, hash: string): Promise<boolean> {
+export async function encrypt_password(plain: string) {
+  try {
+    return bcrypt.hash(plain, BCRYPT_COST)
+  } catch (error) {
+    throw new Error(`${(error as Error).message}`)
+  }
+}
+
+export async function verify_password(
+  plain: string,
+  hash: string
+): Promise<boolean> {
   try {
     return await bcrypt.compare(plain, hash)
   } catch {
@@ -131,30 +141,4 @@ export async function fetchUserByToken(
         : 'User lookup failed'
     )
   }
-}
-
-/**
- * Route Handlers have no built-in CSRF protection, unlike Server Actions.
- * The SameSite=Lax cookie already blocks most cross-site POSTs; this is defense in depth.
- */
-export function is_same_origin(request: Request): boolean {
-  const origin = request.headers.get('origin')
-  if (!origin) return false
-  const host =
-    request.headers.get('x-forwarded-host') ?? request.headers.get('host')
-  try {
-    return new URL(origin).host === host
-  } catch {
-    return false
-  }
-}
-
-/**
- * Reuseable server response
- *
- * @example
- * reply('server unavailable', 500)
- */
-export function reply(message: string, status: number) {
-  return NextResponse.json({ message }, { status })
 }

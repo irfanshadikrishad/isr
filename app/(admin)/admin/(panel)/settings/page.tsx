@@ -1,3 +1,4 @@
+import SettingsPassword from '@/components/admin/SettingsPassword'
 import SettingsProfileInfo from '@/components/admin/SettingsProfileInfo'
 import SectionHeader from '@/components/shared/SectionHeader'
 import { requireUser } from '@/lib/dal'
@@ -13,6 +14,7 @@ export default async function SettingsPage() {
       <SectionHeader title='Settings' />
       <section className='mt-4 grid grid-cols-1 gap-4 md:grid-cols-3'>
         <SettingsProfileInfo user={user} />
+        <SettingsPassword />
       </section>
     </section>
   )

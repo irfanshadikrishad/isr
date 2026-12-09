@@ -10,3 +10,4 @@ export const MAX_BODY_BYTES = 2_048
 export const MAX_NAME_LENGTH = 100
 export const MAX_EMAIL_LENGTH = 254
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+export const MIN_PWD_LENGTH = 8
