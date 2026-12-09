@@ -6,7 +6,7 @@ export default function Hero() {
     <section className='mx-auto w-full max-w-3xl px-4 md:px-0'>
       <div className='flex flex-col items-start pt-30 pb-15 text-left'>
         <p className='mb-5 text-sm'>Full-Stack Engineer • Web & Apps</p>
-        <h1 className='text-left text-5xl font-bold'>
+        <h1 className='text-left text-5xl font-bold capitalize'>
           Idea to <span className='gradient-txt'>production</span>,
           <br />
           handled end-to-end.
