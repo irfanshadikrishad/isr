@@ -1,11 +1,16 @@
 import { connect_database } from '@/lib/database'
 import User from '@/models/User'
 import { SessionUser } from '@/types/user'
-import { BCRYPT_COST, SESSION_MAX_AGE } from '@/utils/constants'
+import {
+  BCRYPT_COST,
+  SESSION_MAX_AGE,
+  SESSION_MIN_SECRET_LENGTH,
+} from '@/utils/constants'
 import bcrypt from 'bcryptjs'
 import { jwtVerify, SignJWT } from 'jose'
 import { isValidObjectId } from 'mongoose'
 import { io } from 'next/cache'
+import { NextResponse } from 'next/server'
 import 'server-only'
 
 export class AuthBackendError extends Error {
@@ -15,12 +20,12 @@ export class AuthBackendError extends Error {
   }
 }
 
-const MIN_SECRET_LENGTH = 32
-
 function get_secret_key(): Uint8Array {
   const secret = process.env.SESSION_SECRET
-  if (!secret || secret.length < MIN_SECRET_LENGTH) {
-    throw new AuthBackendError('SESSION_SECRET is missing or too short')
+  if (!secret || secret.length < SESSION_MIN_SECRET_LENGTH) {
+    throw new AuthBackendError(
+      'SESSION_MIN_SECRET_LENGTH is missing or too short'
+    )
   }
   return new TextEncoder().encode(secret)
 }
@@ -48,7 +53,9 @@ async function sign_session_token(user_id: string): Promise<string> {
 /**
  * Returns the user id from a valid, unexpired token, otherwise null.
  */
-async function read_session_token(token: string): Promise<string | null> {
+export async function read_session_token(
+  token: string
+): Promise<string | null> {
   // jwtVerify reads the current time to check `exp`. Keep that read out of the
   // prerender so it always runs at request time (no-op inside cache scopes).
   await io()
@@ -124,4 +131,30 @@ export async function fetchUserByToken(
         : 'User lookup failed'
     )
   }
+}
+
+/**
+ * Route Handlers have no built-in CSRF protection, unlike Server Actions.
+ * The SameSite=Lax cookie already blocks most cross-site POSTs; this is defense in depth.
+ */
+export function is_same_origin(request: Request): boolean {
+  const origin = request.headers.get('origin')
+  if (!origin) return false
+  const host =
+    request.headers.get('x-forwarded-host') ?? request.headers.get('host')
+  try {
+    return new URL(origin).host === host
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Reuseable server response
+ *
+ * @example
+ * reply('server unavailable', 500)
+ */
+export function reply(message: string, status: number) {
+  return NextResponse.json({ message }, { status })
 }
