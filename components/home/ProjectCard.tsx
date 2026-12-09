@@ -8,11 +8,11 @@ export default function ProjectCard({ project }: { project: ProjectTypes }) {
     <article key={project._id} className='relative rounded-md'>
       <Image
         // src={project.imageSrc}
-        src='/default-card.png'
+        src='/default-project.png'
         alt={project.imageAlt}
         width={1280}
         height={720}
-        className='rounded-md'
+        className='rotate-1 rounded-md'
         draggable='false'
         loading='eager'
       />

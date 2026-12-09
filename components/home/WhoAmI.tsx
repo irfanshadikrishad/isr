@@ -7,10 +7,10 @@ export default function WhoAmI() {
     <section className='mx-auto w-full max-w-3xl px-4 py-15 md:px-0'>
       <SectionHeader
         id='whoami'
-        title='whoami'
+        title='who am i'
         subtitle='A Software Engineer'
       />
-      <section className='my-4 space-y-2 text-base'>
+      <section className='my-4 space-y-2 text-base normal-case'>
         <p>
           I&apos;ve been building software since 2018, across startups and
           established companies. My focus is mobile apps and web products, and I
