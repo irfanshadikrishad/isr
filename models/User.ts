@@ -25,6 +25,8 @@ const userSchema = new Schema(
       type: Boolean,
       default: false,
     },
+    twoFactorPendingSecret: { type: String, select: false },
+    twoFactorPendingExpiresAt: { type: Date, select: false },
   },
   { timestamps: true }
 )

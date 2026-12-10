@@ -1,3 +1,4 @@
+import Settings2Factor from '@/components/admin/Settings2Factor'
 import SettingsPassword from '@/components/admin/SettingsPassword'
 import SettingsProfileInfo from '@/components/admin/SettingsProfileInfo'
 import SectionHeader from '@/components/shared/SectionHeader'
@@ -15,6 +16,7 @@ export default async function SettingsPage() {
       <section className='mt-4 grid grid-cols-1 gap-4 md:grid-cols-3'>
         <SettingsProfileInfo user={user} />
         <SettingsPassword />
+        <Settings2Factor />
       </section>
     </section>
   )
