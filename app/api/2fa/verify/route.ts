@@ -1,4 +1,5 @@
 import { getUserForRequest } from '@/lib/dal'
+import { checkTwoFactorRateLimit } from '@/lib/rate-limit'
 import User from '@/models/User'
 import { reply } from '@/utils/request'
 import { NextResponse } from 'next/server'
@@ -13,6 +14,8 @@ import speakeasy from 'speakeasy'
  */
 export async function POST(request: Request) {
   try {
+    // Fail loudly if the compiled model is stale or the schema lacks the fields
+    // (Mongoose strict mode would otherwise silently drop them from $set).
     if (
       !User.schema.path('twoFactorSecret') ||
       !User.schema.path('twoFactorPendingSecret') ||
@@ -40,6 +43,19 @@ export async function POST(request: Request) {
       return reply('Invalid code format', 400)
     }
 
+    // Every well-formed guess counts, right or wrong
+    const limit = await checkTwoFactorRateLimit(
+      'two_factor_setup',
+      String(user._id)
+    )
+    if (!limit.ok) {
+      return reply(
+        `Too many attempts. Try again in ${Math.ceil(limit.retryAfterSec / 60)} minute(s).`,
+        429
+      )
+    }
+
+    // Only "+field" selectors: returns all fields AND forces in select:false ones
     const usr = await User.findById(user._id).select(
       '+twoFactorPendingSecret +twoFactorPendingExpiresAt'
     )
@@ -64,12 +80,13 @@ export async function POST(request: Request) {
       secret: pending,
       encoding: 'base32',
       token,
-      window: 1,
+      window: 1, // tolerate ±30s clock drift
     })
     if (!valid) {
       return reply('Invalid verification code', 401)
     }
 
+    // Promote pending -> active atomically
     const result = await User.updateOne(
       {
         _id: usr._id,
@@ -85,6 +102,8 @@ export async function POST(request: Request) {
       return reply('Setup state changed. Please try again', 409)
     }
 
+    // Read back via the raw driver (bypasses schema/strict mode) to confirm the
+    // secret really landed. If not, roll back so the account is never half-enabled.
     const stored = await User.collection.findOne(
       { _id: usr._id },
       { projection: { twoFactorSecret: 1 } }
@@ -99,6 +118,8 @@ export async function POST(request: Request) {
       )
       return reply('Failed to activate 2FA. Please try again', 500)
     }
+
+    limit.reset()
 
     return NextResponse.json(
       { success: true },

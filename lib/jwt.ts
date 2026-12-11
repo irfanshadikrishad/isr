@@ -10,13 +10,16 @@ function secret_key(): Uint8Array | null {
   return new TextEncoder().encode(secret)
 }
 
+export type SessionClaims = { sub: string; jti: string }
+
 /**
  * Verifies signature and expiry only (no database access).
- * @returns the user id (`sub`) or null if the token is missing, invalid or expired.
+ * @returns the user id (`sub`) and session id (`jti`), or null if the token
+ * is missing, invalid, expired or has no session id.
  */
-export async function verify_session_jwt(
+export async function verify_session_claims(
   token: string
-): Promise<string | null> {
+): Promise<SessionClaims | null> {
   if (!token || token.length > JWT_MAX_TOKEN_LENGTH) return null
 
   const key = secret_key()
@@ -24,8 +27,21 @@ export async function verify_session_jwt(
 
   try {
     const { payload } = await jwtVerify(token, key, { algorithms: ['HS256'] })
-    return typeof payload.sub === 'string' ? payload.sub : null
+    if (typeof payload.sub !== 'string' || typeof payload.jti !== 'string') {
+      return null
+    }
+    return { sub: payload.sub, jti: payload.jti }
   } catch {
     return null
   }
+}
+
+/**
+ * Verifies signature and expiry only (no database access).
+ * @returns the user id (`sub`) or null if the token is missing, invalid or expired.
+ */
+export async function verify_session_jwt(
+  token: string
+): Promise<string | null> {
+  return (await verify_session_claims(token))?.sub ?? null
 }

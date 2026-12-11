@@ -5,6 +5,7 @@ export const BCRYPT_COST = 12
 export const ADMIN_HOME = '/admin/dashboard'
 export const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000 // 15 minutes
 export const RATE_LIMIT_MAX_ATTEMPTS = 5
+export const TWO_FACTOR_MAX_ATTEMPTS_PER_USER = 10 // backstop across all IPs
 export const RATE_LIMIT_MAX_TRACKED_KEYS = 10_000 // bound memory
 export const MAX_BODY_BYTES = 2_048
 export const MAX_NAME_LENGTH = 100
