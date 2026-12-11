@@ -1,10 +1,12 @@
 import { getUserForRequest } from '@/lib/dal'
 import User from '@/models/User'
 import { reply } from '@/utils/request'
+import { Logger } from '@irfanshadikrishad/logger'
 import { NextResponse } from 'next/server'
 import QRCode from 'qrcode'
 import speakeasy from 'speakeasy'
 
+const log = Logger.child('2fa').child('generate')
 const PENDING_TTL_MS = 10 * 60 * 1000 // 10 minutes
 
 /**
@@ -63,7 +65,7 @@ export async function POST() {
       return reply('Two-factor authentication is already enabled', 409)
     }
     if (result.modifiedCount === 0) {
-      console.error('[2fa/generate] pending secret was not persisted')
+      log.ERROR('[2fa/generate] pending secret was not persisted')
       return reply('Failed to store setup state', 500)
     }
 
@@ -74,7 +76,7 @@ export async function POST() {
       { status: 200, headers: { 'Cache-Control': 'no-store' } }
     )
   } catch (error) {
-    console.error('[2fa/generate]', error)
+    log.ERROR('[2fa/generate]', error)
     return reply('Internal Server Error', 500)
   }
 }
