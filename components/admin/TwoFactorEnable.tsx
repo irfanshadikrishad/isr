@@ -2,7 +2,7 @@
 
 import Button from '@/components/shared/Button'
 import Input from '@/components/shared/Input'
-import { toaster_failed, toaster_info, toaster_success } from '@/lib/toaster'
+import { toaster_failed, toaster_info } from '@/lib/toaster'
 import { SessionUser } from '@/types/user'
 import { Loader2, QrCode, ShieldCheck } from 'lucide-react'
 import Image from 'next/image'
@@ -49,13 +49,13 @@ export default function TwoFactorEnable({
 
     try {
       const req = await fetch('/api/2fa/generate', {
+        method: 'POST',
         signal: controller.signal,
         cache: 'no-store',
       })
       const res = await req.json().catch(() => null)
       if (controller.signal.aborted) return
 
-      // Already enabled elsewhere (another tab/device): sync server state
       if (req.status === 409) {
         setQr('')
         router.refresh()
@@ -108,27 +108,31 @@ export default function TwoFactorEnable({
         setEnabled(true)
         setQr('')
         setCode('')
-        toaster_success('Two-factor authentication enabled.')
+        toaster_info('Two-factor authentication enabled.')
         router.refresh()
         return
       }
 
       switch (req.status) {
-        case 401: // wrong code
+        case 401:
           setCode('')
           toaster_failed('Invalid code. Check your app and try again.')
           break
-        case 410: // pending secret expired: back to the start, no auto-generate
+        case 410:
           setCode('')
           setQr('')
           toaster_failed('Setup expired. Generate a new QR code.')
           break
-        case 409: // already enabled / state changed
+        case 409:
           router.refresh()
           toaster_info('Two-factor authentication is already enabled.')
           break
-        case 429: // rate limited (once you add it server-side)
-          toaster_failed('Too many attempts. Please wait and try again.')
+        case 429:
+          toaster_failed(
+            typeof res?.message === 'string'
+              ? res.message
+              : 'Too many attempts. Please wait and try again.'
+          )
           break
         default:
           toaster_failed(
@@ -192,21 +196,27 @@ export default function TwoFactorEnable({
         {qr ? (
           <>
             <Input
-              type='number'
+              type='text'
               label='verification-code'
-              required
-              maxLength={CODE_LENGTH}
               placeholder='123456'
+              inputMode='numeric'
+              pattern={`[0-9]{${CODE_LENGTH}}`}
+              title={`Enter exactly ${CODE_LENGTH} digits`}
+              autoComplete='one-time-code'
+              minLength={CODE_LENGTH}
+              maxLength={CODE_LENGTH}
+              required
               value={code}
-              onChange={(e) => {
-                // maxLength is ignored on type=number, so enforce digits + length here
+              // Digits only, max CODE_LENGTH: covers typing, pasting and autofill
+              onChange={(e) =>
                 setCode(e.target.value.replace(/\D/g, '').slice(0, CODE_LENGTH))
-              }}
+              }
             />
             <Button
               title={verifying ? 'Verifying...' : 'Enable 2fa'}
               variant='secondary'
               onClick={verify}
+              disabled={code.length !== CODE_LENGTH}
               icon={ShieldCheck}
             />
           </>
