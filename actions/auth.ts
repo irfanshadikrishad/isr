@@ -25,8 +25,10 @@ import {
   setTwoFactorChallengeCookie,
 } from '@/lib/session'
 import { ADMIN_HOME } from '@/utils/constants'
+import { Logger } from '@irfanshadikrishad/logger'
 import { redirect } from 'next/navigation'
 
+const log = Logger.child('actions').child('auth')
 const GENERIC_ERROR = 'Something went wrong. Please try again.'
 const CODE_PATTERN = /^\d{6}$/
 
@@ -34,10 +36,10 @@ export async function loginAction(
   _prevState: LoginState,
   formData: FormData
 ): Promise<LoginState> {
-  // Step 2: the form carries a verification code
+  // the form carries a verification code
   if (formData.has('code')) return verifyTwoFactorStep(formData)
 
-  // Step 1: email + password
+  // email + password
   const parsed = validateLogin(formData)
   if (!parsed.ok) {
     return { errors: parsed.errors, values: { email: parsed.email } }
@@ -101,6 +103,7 @@ async function verifyTwoFactorStep(formData: FormData): Promise<LoginState> {
   // Missing, tampered or expired: back to the password step
   if (!user_id) {
     await clearTwoFactorChallengeCookie()
+    log.INFO('Expired token')
     return back_to_login('Verification expired. Please log in again.')
   }
 
@@ -141,7 +144,7 @@ export async function logoutAction(): Promise<void> {
   } catch (error) {
     // Still log this browser out; the token stays valid server-side until it
     // expires, so this must be noticed in the logs
-    console.error('[logout] could not revoke session', error)
+    log.ERROR('[logout] could not revoke session', error)
   }
   await clearSessionCookie()
   await clearTwoFactorChallengeCookie()
