@@ -10,11 +10,22 @@ const PENDING_TTL_MS = 10 * 60 * 1000 // 10 minutes
 /**
  * Generate 2FA QR (pending until verified)
  *
- * @method GET
+ * @method POST (state-changing, and never prerendered at build time)
  * @route: /api/2fa/generate
  */
-export async function GET() {
+export async function POST() {
   try {
+    if (
+      !User.schema.path('twoFactorPendingSecret') ||
+      !User.schema.path('twoFactorPendingExpiresAt')
+    ) {
+      console.error(
+        '[2fa/generate] User schema is missing twoFactorPending* fields. ' +
+          'Add them to the schema and restart the dev server.'
+      )
+      return reply('Server misconfiguration', 500)
+    }
+
     const user = await getUserForRequest()
     if (!user?._id) {
       return reply('Invalid User', 400)
@@ -25,7 +36,6 @@ export async function GET() {
       return reply('Invalid User', 400)
     }
 
-    // Prevent re-keying an already active 2FA setup
     if (usr.twoFactorEnabled) {
       return reply('Two-factor authentication is already enabled', 409)
     }
@@ -39,7 +49,6 @@ export async function GET() {
       return reply('Failed to generate secret', 500)
     }
 
-    // Store as PENDING only. Atomic update, guarded against a concurrent enable.
     const result = await User.updateOne(
       { _id: usr._id, twoFactorEnabled: { $ne: true } },
       {
@@ -49,8 +58,13 @@ export async function GET() {
         },
       }
     )
+
     if (result.matchedCount === 0) {
       return reply('Two-factor authentication is already enabled', 409)
+    }
+    if (result.modifiedCount === 0) {
+      console.error('[2fa/generate] pending secret was not persisted')
+      return reply('Failed to store setup state', 500)
     }
 
     const qrCodeUrl = await QRCode.toDataURL(secret.otpauth_url)
