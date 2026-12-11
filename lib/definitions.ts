@@ -3,6 +3,7 @@ export type LoginState =
       errors?: { email?: string; password?: string }
       message?: string
       values?: { email: string }
+      requiresTwoFactor?: boolean
     }
   | undefined
 
