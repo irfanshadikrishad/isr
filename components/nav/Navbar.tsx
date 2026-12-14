@@ -77,7 +77,11 @@ export default function Navbar() {
                 <Link
                   href={href}
                   aria-current={active ? 'page' : undefined}
-                  className={`hover:text-primary ${active ? 'border-b-primary text-primary border-b-2 py-1' : ''}`}
+                  className={`hover:text-primary inline-block border-b-2 py-1 ${
+                    active
+                      ? 'border-b-primary text-primary -rotate-4'
+                      : 'border-b-transparent'
+                  }`}
                 >
                   {label}
                 </Link>
@@ -116,7 +120,7 @@ export default function Navbar() {
                     href={href}
                     onClick={closeMenu}
                     aria-current={active ? 'page' : undefined}
-                    className={`hover:text-primary block py-3 ${active ? 'underline underline-offset-4' : ''}`}
+                    className={`hover:text-primary block py-3 ${active ? 'text-primary underline underline-offset-7' : ''}`}
                   >
                     {label}
                   </Link>

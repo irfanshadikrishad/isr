@@ -6,12 +6,10 @@ import Services from '@/components/home/Services'
 import TechStack from '@/components/home/TechStack'
 import Testimonials from '@/components/home/Testimonials'
 import WhoAmI from '@/components/home/WhoAmI'
-import Loader from '@/components/shared/Loader'
-import { Suspense } from 'react'
 
 export default function Home() {
   return (
-    <Suspense fallback={<Loader />}>
+    <>
       <Hero />
       <RecentProjects />
       <Services />
@@ -20,6 +18,6 @@ export default function Home() {
       <WhoAmI />
       <Testimonials />
       <Contact />
-    </Suspense>
+    </>
   )
 }

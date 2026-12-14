@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function Hostinger() {
   return (
-    <section className='relative mx-auto w-full max-w-3xl px-4 py-15 md:px-0'>
+    <main className='relative mx-auto w-full max-w-3xl px-4 py-15 md:px-0'>
       <SectionHeader
         id='hostinger'
         title='Hostinger Coupon Code: SHADIK'
@@ -19,6 +19,6 @@ export default function Hostinger() {
       <HostingerCoupon />
       <HostingerFeatures />
       <HostingerFAQ />
-    </section>
+    </main>
   )
 }

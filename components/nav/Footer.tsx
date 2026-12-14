@@ -47,15 +47,21 @@ const COLUMNS: readonly Column[] = [
 
 export default function Footer() {
   return (
-    <footer className='bg-secondary mt-auto py-10'>
+    <footer className='bg-secondary mt-auto py-20'>
       <section className='mx-auto max-w-3xl px-4 md:px-0'>
-        <section className='grid grid-cols-3 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-y-4'>
-          <Link href='/' className='col-span-3 md:col-span-1'>
-            <Image src='/isr.svg' alt='isr logo' width={30} height={20} />
-          </Link>
+        <section className='grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-y-4'>
+          <section>
+            <Link href='/' className='col-span-3 inline-block md:col-span-1'>
+              <Image src='/isr.svg' alt='isr logo' width={30} height={20} />
+            </Link>
+            <p className='text-foreground mt-2 text-sm'>
+              Building reliable and
+              <br /> scaleable softwares.
+            </p>
+          </section>
           {COLUMNS.map(({ title, links, nav, utm }) => (
             <section key={title} className='flex flex-col gap-1.5 md:gap-0'>
-              <h2 className='text-primary font-semibold'>{title}</h2>
+              <h2 className='gradient-txt font-semibold'>{title}</h2>
               {links.map(([href, label]) => {
                 if (nav) {
                   return (
@@ -85,7 +91,7 @@ export default function Footer() {
         <p className='text-foreground-lite flex flex-wrap items-center justify-center gap-1 pt-10 text-center text-sm'>
           <span>Copyright</span>
           <CircleLetterC size={15} className='text-primary shrink-0' />
-          <span>2026 | Irfan Shadik Rishad</span>
+          <span>2026 | irfanshadikrishad</span>
         </p>
       </section>
     </footer>

@@ -1,6 +1,7 @@
 import LinkButton from '@/components/shared/LinkButton'
 import SectionHeader from '@/components/shared/SectionHeader'
-import { AtSign, Webcam } from 'lucide-react'
+import { Webcam } from 'lucide-react'
+import CopyButton from '../shared/CopyButton'
 
 export default function Contact() {
   return (
@@ -25,13 +26,10 @@ export default function Contact() {
           icon={Webcam}
           v2
         />
-        <LinkButton
-          link='mailto:hello@irfanshadikrishad.dev'
-          title='send-mail'
+        <CopyButton
+          value='hello@irfanshadikrishad.dev'
           iconPosition='right'
-          icon={AtSign}
-          internal
-          v2
+          varient='secondary'
         />
       </section>
     </section>
