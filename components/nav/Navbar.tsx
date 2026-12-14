@@ -120,7 +120,7 @@ export default function Navbar() {
                     href={href}
                     onClick={closeMenu}
                     aria-current={active ? 'page' : undefined}
-                    className={`hover:text-primary block py-3 ${active ? 'underline underline-offset-4' : ''}`}
+                    className={`hover:text-primary block py-3 ${active ? 'text-primary underline underline-offset-7' : ''}`}
                   >
                     {label}
                   </Link>

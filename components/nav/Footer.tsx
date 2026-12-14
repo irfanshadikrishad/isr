@@ -47,11 +47,11 @@ const COLUMNS: readonly Column[] = [
 
 export default function Footer() {
   return (
-    <footer className='bg-secondary mt-auto py-10'>
+    <footer className='bg-secondary mt-auto py-20'>
       <section className='mx-auto max-w-3xl px-4 md:px-0'>
-        <section className='grid grid-cols-3 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-y-4'>
+        <section className='grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-y-4'>
           <section>
-            <Link href='/' className='col-span-3 md:col-span-1'>
+            <Link href='/' className='col-span-3 inline-block md:col-span-1'>
               <Image src='/isr.svg' alt='isr logo' width={30} height={20} />
             </Link>
           </section>

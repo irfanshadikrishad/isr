@@ -13,3 +13,6 @@ export const MAX_EMAIL_LENGTH = 254
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export const MIN_PWD_LENGTH = 8
 export const JWT_MAX_TOKEN_LENGTH = 4_096
+export const HOSTINGER_COUPON_CODE = 'SHADIK'
+export const HOSTINGER_AFFILIATE_URL =
+  'https://www.hostinger.com?REFERRALCODE=SHADIK'

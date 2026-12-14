@@ -7,7 +7,7 @@ type Props = {
   value: string
   title?: string
   copiedTitle?: string
-  v2?: boolean
+  varient?: 'primary' | 'secondary'
   icon?: LucideIcon
   copiedIcon?: LucideIcon
   iconPosition?: 'left' | 'right'
@@ -19,7 +19,7 @@ export default function CopyButton({
   value,
   title,
   copiedTitle = 'copied',
-  v2,
+  varient = 'primary',
   icon: Icon = Copy,
   copiedIcon: CopiedIcon = Check,
   iconPosition = 'left',
@@ -39,7 +39,9 @@ export default function CopyButton({
         className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm ${
           preserveCase ? 'normal-case' : 'lowercase'
         } ${iconPosition === 'right' ? 'flex-row-reverse' : ''} ${
-          v2 ? 'bg-secondary text-primary' : 'gradient-btn text-background'
+          varient === 'secondary'
+            ? 'bg-secondary text-primary'
+            : 'gradient-btn text-background'
         }`}
       >
         <CurrentIcon
