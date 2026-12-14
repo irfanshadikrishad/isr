@@ -24,7 +24,7 @@ export default function Process() {
               )}
 
               <div>
-                <h1 className='text-primary'>{step.title}</h1>
+                <h2 className='text-primary'>{step.title}</h2>
                 <h3 className='text-foreground mt-1 text-sm'>
                   {step.description}
                 </h3>

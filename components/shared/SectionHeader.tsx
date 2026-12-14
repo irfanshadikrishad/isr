@@ -12,9 +12,14 @@ export default function SectionHeader({
   return (
     <div id={id || undefined}>
       <h1 className='gradient-txt flex items-center text-2xl font-semibold'>
-        <span className='line-clamp-2 flex min-w-0 items-center gap-2 capitalize'>
-          <Hash size={25} strokeWidth={3} className='text-primary' /> {title}
-        </span>
+        <p className='line-clamp-2 flex min-w-0 items-start gap-2 capitalize md:items-center'>
+          <Hash
+            size={25}
+            strokeWidth={3}
+            className='text-primary mt-0.5 shrink-0 md:mt-0'
+          />{' '}
+          <span>{title}</span>
+        </p>
       </h1>
       {subtitle && (
         <p className='text-foreground-lite line-clamp-2 min-w-0 normal-case'>

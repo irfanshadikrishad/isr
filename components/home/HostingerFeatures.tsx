@@ -17,7 +17,7 @@ export default function HostingerFeatures() {
             <div className='bg-primary/10 text-primary mb-3 flex h-10 w-10 items-center justify-center rounded-md'>
               <Icon size={20} />
             </div>
-            <h3 className='text-primary mb-1'>{title}</h3>
+            <h2 className='text-primary mb-1'>{title}</h2>
             <p className='text-foreground-lite text-sm'>{description}</p>
           </div>
         ))}
