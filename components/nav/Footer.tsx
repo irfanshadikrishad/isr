@@ -54,6 +54,10 @@ export default function Footer() {
             <Link href='/' className='col-span-3 inline-block md:col-span-1'>
               <Image src='/isr.svg' alt='isr logo' width={30} height={20} />
             </Link>
+            <p className='text-foreground mt-2 text-sm'>
+              Building reliable and
+              <br /> scaleable softwares.
+            </p>
           </section>
           {COLUMNS.map(({ title, links, nav, utm }) => (
             <section key={title} className='flex flex-col gap-1.5 md:gap-0'>
