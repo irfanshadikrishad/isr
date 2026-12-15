@@ -1,13 +1,19 @@
 #### prerequisites
 
-```
+```sh
 node -v
 npm -v
 ```
 
 #### run locally
 
-```bash
+```sh
 npm install
 npm run dev
+```
+
+#### deploy (vercel)
+
+```sh
+vercel deploy --logs --prod
 ```
