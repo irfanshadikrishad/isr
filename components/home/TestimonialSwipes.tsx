@@ -1,4 +1,3 @@
-//components/home/TestimonialSwipes.tsx
 'use client'
 
 import TestimonialCard from '@/components/home/TestimonialCard'

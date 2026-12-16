@@ -1,4 +1,3 @@
-//components/home/TestimonialCard.tsx
 import { ReviewTypes } from '@/models/Review'
 import { add_utm_source } from '@/utils/links'
 import { QuoteIcon } from 'lucide-react'
