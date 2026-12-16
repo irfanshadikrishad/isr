@@ -4,7 +4,7 @@ import Process from '@/components/home/Process'
 import RecentProjects from '@/components/home/RecentProjects'
 import Services from '@/components/home/Services'
 import TechStack from '@/components/home/TechStack'
-// import Testimonials from '@/components/home/Testimonials'
+import Testimonials from '@/components/home/Testimonials'
 import WhoAmI from '@/components/home/WhoAmI'
 
 export default function Home() {
@@ -16,7 +16,7 @@ export default function Home() {
       <Process />
       <TechStack />
       <WhoAmI />
-      {/* <Testimonials /> */}
+      <Testimonials />
       <Contact />
     </>
   )
