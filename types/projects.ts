@@ -21,3 +21,17 @@ export interface ProjectTypes {
   updatedAt: string
   isActive: boolean
 }
+
+export type ProjectInput = {
+  title: string
+  subTitle: string
+  imageSrc: string
+  imageAlt: string
+  achivements: string[]
+  links: { type: ProjectLinkType; url: string }[]
+  isActive: boolean
+}
+
+export type AdminProject = ProjectInput & { id: string }
+
+export type ActionResult = { ok: true } | { ok: false; error: string }
