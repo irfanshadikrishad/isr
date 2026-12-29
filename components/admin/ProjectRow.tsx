@@ -16,7 +16,7 @@ import Image from 'next/image'
 import { useState, useTransition } from 'react'
 
 const field =
-  'w-full rounded border border-foreground-lite/25 bg-transparent px-3 py-2 mt-1 outline-none'
+  'w-full rounded border border-foreground-lite/25 bg-transparent px-3 py-2 outline-none'
 const button =
   'rounded border border-foreground-lite/20 px-3 py-1.5 text-sm disabled:opacity-50 cursor-pointer'
 
@@ -26,6 +26,8 @@ const TEXT_FIELDS = [
   ['imageSrc', 'Image source'],
   ['imageAlt', 'Image alt text'],
 ] as const
+
+const FALLBACK_IMAGE = '/isr.svg'
 
 type Mode = 'view' | 'edit' | 'delete'
 
@@ -41,6 +43,10 @@ export default function ProjectRow({
   const [achievements, set_achievements] = useState('')
   const [error, set_error] = useState('')
   const [pending, start_transition] = useTransition()
+  // Remembers which URL failed, so a newly saved URL gets a fresh attempt
+  const [failed_src, set_failed_src] = useState('')
+  const image_src =
+    failed_src === project.imageSrc ? FALLBACK_IMAGE : project.imageSrc
 
   function open(next: Mode) {
     set_draft(project)
@@ -80,6 +86,20 @@ export default function ProjectRow({
     }))
   }
 
+  function add_link() {
+    set_draft((d) => ({
+      ...d,
+      links: [...d.links, { type: PROJECT_LINK_TYPES[0], url: '' }],
+    }))
+  }
+
+  function remove_link(index: number) {
+    set_draft((d) => ({
+      ...d,
+      links: d.links.filter((_, i) => i !== index),
+    }))
+  }
+
   const error_message = error && (
     <p role='alert' className='text-sm text-red-600'>
       {error}
@@ -90,7 +110,7 @@ export default function ProjectRow({
     <div className='border-foreground-lite/15 rounded-md border-1 p-4'>
       <div className='flex flex-col gap-4'>
         <Image
-          src={project.imageSrc}
+          src={image_src}
           alt={project.imageAlt}
           width={400}
           height={200}
@@ -98,6 +118,7 @@ export default function ProjectRow({
           draggable={false}
           loading={eager ? 'eager' : 'lazy'}
           className='h-50 w-full rounded-md object-cover'
+          onError={() => set_failed_src(project.imageSrc)}
         />
         <div className='min-w-0 flex-1'>
           <h3 className='truncate font-semibold'>{project.title}</h3>
@@ -173,9 +194,10 @@ export default function ProjectRow({
             {TEXT_FIELDS.map(([key, label]) => (
               <label key={key} className='block text-sm'>
                 {label}
+                <span className='text-primary'>*</span>
                 <input
                   required
-                  className={field}
+                  className={`${field} mt-1`}
                   value={draft[key]}
                   onChange={(e) =>
                     set_draft({ ...draft, [key]: e.target.value })
@@ -188,19 +210,22 @@ export default function ProjectRow({
               Achievements (one per line)
               <textarea
                 rows={4}
-                className={field}
+                className={`${field} mt-1`}
                 value={achievements}
                 onChange={(e) => set_achievements(e.target.value)}
               />
             </label>
 
             <fieldset className='space-y-2'>
-              <legend className='text-sm'>Links</legend>
+              <legend className='mb-1 text-sm'>Links</legend>
               {draft.links.map((link, index) => (
-                <div key={index} className='flex flex-wrap gap-2'>
+                <div
+                  key={index}
+                  className='grid grid-cols-[8rem_minmax(0,1fr)_2.5rem] items-center gap-2'
+                >
                   <select
                     aria-label='Link type'
-                    className={`${field} sm:w-40`}
+                    className={`${field} h-10 py-0`}
                     value={link.type}
                     onChange={(e) =>
                       set_link(index, {
@@ -218,21 +243,18 @@ export default function ProjectRow({
                     required
                     type='url'
                     aria-label='Link URL'
-                    className={`${field} flex-1`}
+                    className={`${field} h-10 py-0`}
                     value={link.url}
                     onChange={(e) => set_link(index, { url: e.target.value })}
                   />
                   <button
                     type='button'
-                    className={button}
-                    onClick={() =>
-                      set_draft({
-                        ...draft,
-                        links: draft.links.filter((_, i) => i !== index),
-                      })
-                    }
+                    aria-label='Remove link'
+                    title='Remove link'
+                    className='border-foreground-lite/25 flex size-10 cursor-pointer items-center justify-center rounded border'
+                    onClick={() => remove_link(index)}
                   >
-                    <LinkHorizontalOff size={18} className='shrink-0' />
+                    <LinkHorizontalOff size={18} aria-hidden='true' />
                   </button>
                 </div>
               ))}
@@ -240,21 +262,13 @@ export default function ProjectRow({
                 type='button'
                 className={button}
                 disabled={draft.links.length >= 10}
-                onClick={() =>
-                  set_draft({
-                    ...draft,
-                    links: [
-                      ...draft.links,
-                      { type: PROJECT_LINK_TYPES[0], url: '' },
-                    ],
-                  })
-                }
+                onClick={add_link}
               >
                 add link
               </button>
             </fieldset>
 
-            <label className='flex items-center gap-2 text-sm'>
+            <label className='flex cursor-pointer items-center gap-2 text-sm'>
               <input
                 type='checkbox'
                 checked={draft.isActive}
