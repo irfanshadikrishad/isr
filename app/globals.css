@@ -2,11 +2,11 @@
 
 :root {
   color-scheme: dark;
-  --background: #0a0a0a;
+  --background: #090909;
   --foreground: #bdbdbd;
-  --primary: #b25645;
-  --primary-dark: #9e4535;
-  --secondary: #101010;
+  --primary: #8fbca8;
+  --primary-dark: #6fa18c;
+  --secondary: #0d0d0d;
   --foreground-lite: #807979;
 }
 

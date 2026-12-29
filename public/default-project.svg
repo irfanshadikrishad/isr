@@ -1,0 +1,115 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="1279" height="719" fill="#0D0D0D" stroke="#1A1A1A"/>
+<mask id="stroke0_37_31" fill="white">
+<path d="M0 0H69V720H0V0Z"/>
+</mask>
+<path d="M69 0H68V720H69H70V0H69Z" fill="#1A1A1A" mask="url(#stroke0_37_31)"/>
+<mask id="stroke1_37_31" fill="white">
+<path d="M1280 0V69L0 69V0L1280 0Z"/>
+</mask>
+<path d="M1280 69V68L0 68V69V70L1280 70V69Z" fill="#1A1A1A" mask="url(#stroke1_37_31)"/>
+<mask id="stroke2_37_31" fill="white">
+<path d="M1280 276V345L0 345V276L1280 276Z"/>
+</mask>
+<path d="M1280 345V344L0 344V345V346L1280 346V345Z" fill="#1A1A1A" mask="url(#stroke2_37_31)"/>
+<mask id="stroke3_37_31" fill="white">
+<path d="M1280 69V138L0 138V69L1280 69Z"/>
+</mask>
+<path d="M1280 138V137L0 137V138V139L1280 139V138Z" fill="#1A1A1A" mask="url(#stroke3_37_31)"/>
+<mask id="stroke4_37_31" fill="white">
+<path d="M1280 345V414L0 414V345L1280 345Z"/>
+</mask>
+<path d="M1280 414V413L0 413V414V415L1280 415V414Z" fill="#1A1A1A" mask="url(#stroke4_37_31)"/>
+<mask id="stroke5_37_31" fill="white">
+<path d="M1280 138V207L0 207V138L1280 138Z"/>
+</mask>
+<path d="M1280 207V206L0 206V207V208L1280 208V207Z" fill="#1A1A1A" mask="url(#stroke5_37_31)"/>
+<mask id="stroke6_37_31" fill="white">
+<path d="M1280 414V483L0 483V414L1280 414Z"/>
+</mask>
+<path d="M1280 483V482L0 482V483V484L1280 484V483Z" fill="#1A1A1A" mask="url(#stroke6_37_31)"/>
+<mask id="stroke7_37_31" fill="white">
+<path d="M1280 207V276L0 276V207L1280 207Z"/>
+</mask>
+<path d="M1280 276V275L0 275V276V277L1280 277V276Z" fill="#1A1A1A" mask="url(#stroke7_37_31)"/>
+<mask id="stroke8_37_31" fill="white">
+<path d="M1280 483V552L0 552V483L1280 483Z"/>
+</mask>
+<path d="M1280 552V551L0 551V552V553L1280 553V552Z" fill="#1A1A1A" mask="url(#stroke8_37_31)"/>
+<mask id="stroke9_37_31" fill="white">
+<path d="M1280 552V621L0 621V552L1280 552Z"/>
+</mask>
+<path d="M1280 621V620L0 620V621V622L1280 622V621Z" fill="#1A1A1A" mask="url(#stroke9_37_31)"/>
+<mask id="stroke10_37_31" fill="white">
+<path d="M1280 621V690L0 690V621L1280 621Z"/>
+</mask>
+<path d="M1280 690V689L0 689V690V691L1280 691V690Z" fill="#1A1A1A" mask="url(#stroke10_37_31)"/>
+<mask id="stroke11_37_31" fill="white">
+<path d="M207 0H276V720H207V0Z"/>
+</mask>
+<path d="M276 0H275V720H276H277V0H276Z" fill="#1A1A1A" mask="url(#stroke11_37_31)"/>
+<mask id="stroke12_37_31" fill="white">
+<path d="M414 0H483V720H414V0Z"/>
+</mask>
+<path d="M483 0H482V720H483H484V0H483Z" fill="#1A1A1A" mask="url(#stroke12_37_31)"/>
+<mask id="stroke13_37_31" fill="white">
+<path d="M621 0H690V720H621V0Z"/>
+</mask>
+<path d="M690 0H689V720H690H691V0H690Z" fill="#1A1A1A" mask="url(#stroke13_37_31)"/>
+<mask id="stroke14_37_31" fill="white">
+<path d="M828 0H897V720H828V0Z"/>
+</mask>
+<path d="M897 0H896V720H897H898V0H897Z" fill="#1A1A1A" mask="url(#stroke14_37_31)"/>
+<mask id="stroke15_37_31" fill="white">
+<path d="M1035 0H1104V720H1035V0Z"/>
+</mask>
+<path d="M1104 0H1103V720H1104H1105V0H1104Z" fill="#1A1A1A" mask="url(#stroke15_37_31)"/>
+<mask id="stroke16_37_31" fill="white">
+<path d="M69 0H138V720H69V0Z"/>
+</mask>
+<path d="M138 0H137V720H138H139V0H138Z" fill="#1A1A1A" mask="url(#stroke16_37_31)"/>
+<mask id="stroke17_37_31" fill="white">
+<path d="M276 0H345V720H276V0Z"/>
+</mask>
+<path d="M345 0H344V720H345H346V0H345Z" fill="#1A1A1A" mask="url(#stroke17_37_31)"/>
+<mask id="stroke18_37_31" fill="white">
+<path d="M483 0H552V720H483V0Z"/>
+</mask>
+<path d="M552 0H551V720H552H553V0H552Z" fill="#1A1A1A" mask="url(#stroke18_37_31)"/>
+<mask id="stroke19_37_31" fill="white">
+<path d="M690 0H759V720H690V0Z"/>
+</mask>
+<path d="M759 0H758V720H759H760V0H759Z" fill="#1A1A1A" mask="url(#stroke19_37_31)"/>
+<mask id="stroke20_37_31" fill="white">
+<path d="M897 0H966V720H897V0Z"/>
+</mask>
+<path d="M966 0H965V720H966H967V0H966Z" fill="#1A1A1A" mask="url(#stroke20_37_31)"/>
+<mask id="stroke21_37_31" fill="white">
+<path d="M1104 0H1173V720H1104V0Z"/>
+</mask>
+<path d="M1173 0H1172V720H1173H1174V0H1173Z" fill="#1A1A1A" mask="url(#stroke21_37_31)"/>
+<mask id="stroke22_37_31" fill="white">
+<path d="M138 0H207V720H138V0Z"/>
+</mask>
+<path d="M207 0H206V720H207H208V0H207Z" fill="#1A1A1A" mask="url(#stroke22_37_31)"/>
+<mask id="stroke23_37_31" fill="white">
+<path d="M345 0H414V720H345V0Z"/>
+</mask>
+<path d="M414 0H413V720H414H415V0H414Z" fill="#1A1A1A" mask="url(#stroke23_37_31)"/>
+<mask id="stroke24_37_31" fill="white">
+<path d="M552 0H621V720H552V0Z"/>
+</mask>
+<path d="M621 0H620V720H621H622V0H621Z" fill="#1A1A1A" mask="url(#stroke24_37_31)"/>
+<mask id="stroke25_37_31" fill="white">
+<path d="M759 0H828V720H759V0Z"/>
+</mask>
+<path d="M828 0H827V720H828H829V0H828Z" fill="#1A1A1A" mask="url(#stroke25_37_31)"/>
+<mask id="stroke26_37_31" fill="white">
+<path d="M966 0H1035V720H966V0Z"/>
+</mask>
+<path d="M1035 0H1034V720H1035H1036V0H1035Z" fill="#1A1A1A" mask="url(#stroke26_37_31)"/>
+<mask id="stroke27_37_31" fill="white">
+<path d="M1173 0H1242V720H1173V0Z"/>
+</mask>
+<path d="M1242 0H1241V720H1242H1243V0H1242Z" fill="#1A1A1A" mask="url(#stroke27_37_31)"/>
+</svg>

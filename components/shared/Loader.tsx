@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import Logo from '@/components/shared/Logo'
 
 export default function Loader({
   fullScreen = false,
@@ -11,13 +11,7 @@ export default function Loader({
         fullScreen ? 'min-h-screen' : 'min-h-40'
       }`}
     >
-      <Image
-        src='/isr.svg'
-        width={25}
-        height={25}
-        alt='isr logo'
-        className='animate-spin'
-      />
+      <Logo className='bg-primary size-[25px] animate-spin' />
     </section>
   )
 }
