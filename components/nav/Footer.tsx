@@ -14,7 +14,6 @@ type Column = {
 const COLUMNS: readonly Column[] = [
   {
     title: 'Navigation',
-    nav: true,
     links: [
       ['/', 'Home'],
       ['/projects', 'Projects'],
@@ -59,11 +58,11 @@ export default function Footer() {
               <br /> scaleable softwares.
             </p>
           </section>
-          {COLUMNS.map(({ title, links, nav, utm }) => (
+          {COLUMNS.map(({ title, links, utm }) => (
             <section key={title} className='flex flex-col gap-1.5 md:gap-0'>
               <h2 className='gradient-txt font-semibold'>{title}</h2>
               {links.map(([href, label]) => {
-                if (nav) {
+                if (href.startsWith('/') && !href.includes('.')) {
                   return (
                     <NavLink key={href} href={href}>
                       {label}

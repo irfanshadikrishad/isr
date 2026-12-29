@@ -1,6 +1,7 @@
 'use client'
 
 import Logo from '@/components/shared/Logo'
+import PenStroke from '@/components/shared/PenStroke'
 import { Menu, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -70,13 +71,14 @@ export default function Navbar() {
                 <Link
                   href={href}
                   aria-current={active ? 'page' : undefined}
-                  className={`hover:text-primary inline-block border-b-2 py-1 ${
-                    active
-                      ? 'border-b-primary text-primary -rotate-4'
-                      : 'border-b-transparent'
+                  className={`hover:text-primary relative inline-block py-1 ${
+                    active ? 'text-primary -rotate-4' : ''
                   }`}
                 >
                   {label}
+                  {active && (
+                    <PenStroke className='absolute inset-x-0 -bottom-1.5 h-2.5 w-full' />
+                  )}
                 </Link>
               </li>
             )
@@ -113,9 +115,15 @@ export default function Navbar() {
                     href={href}
                     onClick={closeMenu}
                     aria-current={active ? 'page' : undefined}
-                    className={`hover:text-primary block py-3 ${active ? 'text-primary underline underline-offset-7' : ''}`}
+                    className={`hover:text-primary block py-3 ${active ? 'text-primary' : ''}`}
                   >
-                    {label}
+                    {/* Inner span keeps the stroke as wide as the word */}
+                    <span className='relative inline-block'>
+                      {label}
+                      {active && (
+                        <PenStroke className='absolute inset-x-0 -bottom-2 h-2.5 w-full' />
+                      )}
+                    </span>
                   </Link>
                 </li>
               )

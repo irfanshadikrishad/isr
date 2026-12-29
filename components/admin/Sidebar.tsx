@@ -1,9 +1,9 @@
 'use client'
 
+import Logo from '@/components/shared/Logo'
 import { NAV_ITEMS, is_active } from '@/utils/nav'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import Logo from '../shared/Logo'
 
 export function Sidebar({ version }: { version: string }) {
   const pathname = usePathname()
