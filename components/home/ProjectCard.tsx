@@ -7,14 +7,16 @@ export default function ProjectCard({ project }: { project: ProjectTypes }) {
   return (
     <article key={project._id} className='relative rounded-md'>
       <Image
-        // src={project.imageSrc}
-        src='/default-project.png'
+        src={project.imageSrc}
         alt={project.imageAlt}
         width={1280}
         height={720}
-        className='rotate-1 rounded-md'
+        className='aspect-[1280/720] rotate-1 rounded-md'
         draggable='false'
         loading='eager'
+        onError={(e) => {
+          e.currentTarget.src = '/default-project.svg'
+        }}
       />
       <div className='py-4'>
         <h2 className='gradient-txt line-clamp-2 text-lg font-semibold'>

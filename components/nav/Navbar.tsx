@@ -1,7 +1,7 @@
 'use client'
 
+import Logo from '@/components/shared/Logo'
 import { Menu, X } from 'lucide-react'
-import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useId, useState } from 'react'
@@ -58,15 +58,8 @@ export default function Navbar() {
   return (
     <nav aria-label='Primary' className='bg-secondary sticky top-0 z-50 w-full'>
       <div className='mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-4 md:px-0'>
-        <Link href='/' aria-label='Home' onClick={closeMenu}>
-          <Image
-            src='/isr.svg'
-            width={25}
-            alt='isr logo'
-            height={10}
-            loading='eager'
-            draggable='false'
-          />
+        <Link href='/' aria-label='Home' onClick={closeMenu} className='flex'>
+          <Logo className='bg-primary size-[25px]' />
         </Link>
 
         <ul className='hidden items-center gap-6 sm:flex'>

@@ -1,11 +1,14 @@
 import { MarqueeRowProps } from '@/utils/stack'
 import { CSSProperties } from 'react'
 
-// Hex without "#". The CDN can't read CSS variables, so this must mirror --primary.
-const PRIMARY_HEX = 'b25645'
-
+// The SVG is used only as a shape, so its own colour doesn't matter
 const iconUrl = (slug: string) =>
-  `https://cdn.simpleicons.org/${encodeURIComponent(slug)}/${PRIMARY_HEX}?viewbox=auto`
+  `https://cdn.simpleicons.org/${encodeURIComponent(slug)}?viewbox=auto`
+
+const iconStyle = (slug: string): CSSProperties => {
+  const image = `url("${iconUrl(slug)}")`
+  return { maskImage: image, WebkitMaskImage: image }
+}
 
 // Fades both the start and the end of each row.
 const FADE_MASK =
@@ -48,16 +51,10 @@ export function MarqueeRow({ items, reverse = false }: MarqueeRowProps) {
               key={tech.slug}
               className='text-primary bg-secondary inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium whitespace-nowrap text-neutral-300'
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={iconUrl(tech.slug)}
-                alt=''
-                width={16}
-                height={16}
-                decoding='async'
-                referrerPolicy='no-referrer'
-                draggable={false}
-                className='size-4 shrink-0'
+              <span
+                aria-hidden='true'
+                style={iconStyle(tech.slug)}
+                className='bg-primary size-4 shrink-0 mask-contain mask-center mask-no-repeat'
               />
               {tech.name}
             </li>

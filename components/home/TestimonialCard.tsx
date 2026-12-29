@@ -1,3 +1,4 @@
+import Logo from '@/components/shared/Logo'
 import { ReviewTypes } from '@/models/Review'
 import { add_utm_source } from '@/utils/links'
 import { QuoteIcon } from 'lucide-react'
@@ -37,26 +38,18 @@ export default function TestimonialCard({
           target='_blank'
           className='border-foreground-lite/10 flex items-center justify-center gap-2 rounded-md border p-1.5'
         >
-          <Image
-            src='/asterisk.png'
-            alt={`${projectTitle} logo`}
-            onError={(e) => {
-              e.currentTarget.src = '/projects/default.png'
-            }}
-            width={20}
-            height={20}
-            draggable='false'
-          />
+          <Logo className='bg-primary size-[20px]' />
           <h2 className='text-primary text-sm'>{projectTitle}</h2>
         </Link>
       </div>
 
       <div className='mt-6 mb-6 flex grow flex-col'>
         <QuoteIcon
-          fill='#b25645'
-          strokeWidth={0}
           size={20}
-          className='text-primary inline-block'
+          fill='currentColor'
+          strokeWidth={0}
+          className='text-primary shrink-0'
+          aria-hidden='true'
         />
         <p className='mt-2 line-clamp-6 text-sm'>{testimonial}</p>
       </div>

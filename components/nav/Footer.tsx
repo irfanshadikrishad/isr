@@ -1,7 +1,7 @@
 import NavLink from '@/components/nav/NavLink'
+import Logo from '@/components/shared/Logo'
 import { add_utm_source } from '@/utils/links'
 import { CircleLetterC } from 'lucide-react'
-import Image from 'next/image'
 import Link from 'next/link'
 
 type Column = {
@@ -52,7 +52,7 @@ export default function Footer() {
         <section className='grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-y-4'>
           <section>
             <Link href='/' className='col-span-3 inline-block md:col-span-1'>
-              <Image src='/isr.svg' alt='isr logo' width={30} height={20} />
+              <Logo className='bg-primary size-[25px]' />
             </Link>
             <p className='text-foreground mt-2 text-sm'>
               Building reliable and
