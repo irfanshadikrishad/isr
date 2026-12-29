@@ -1,3 +1,4 @@
+//app/api/projects/route.ts
 import { get_projects_page, parse_offset } from '@/lib/projects'
 import { type NextRequest, NextResponse } from 'next/server'
 

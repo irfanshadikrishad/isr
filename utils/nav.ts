@@ -1,5 +1,6 @@
 import {
   Feather,
+  FolderCode,
   LayoutDashboard,
   Mail,
   Settings,
@@ -18,6 +19,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
   { label: 'Mails', href: '/admin/mails', icon: Mail },
   { label: 'Blogs', href: '/admin/blogs', icon: Feather },
+  { label: 'Projects', href: '/admin/projects', icon: FolderCode },
   { label: 'Settings', href: '/admin/settings', icon: Settings },
 ]
 
