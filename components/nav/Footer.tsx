@@ -90,7 +90,7 @@ export default function Footer() {
         <p className='text-foreground-lite flex flex-wrap items-center justify-center gap-1 pt-10 text-center text-sm'>
           <span>Copyright</span>
           <CircleLetterC size={15} className='text-primary shrink-0' />
-          <span>2026 | irfanshadikrishad</span>
+          <span>2027 | irfanshadikrishad</span>
         </p>
       </section>
     </footer>

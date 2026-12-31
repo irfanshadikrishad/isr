@@ -13,14 +13,24 @@ export default function Process() {
         <div className='space-y-6'>
           {PROCESS_STEPS.map((step: ProcessStepTypes, index: number) => (
             <div key={step.number} className='relative flex items-start gap-5'>
-              {/* Number Circle */}
-              <div className='bg-primary text-background ring-secondary-2 relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold ring-4'>
-                {step.number}
+              {/* Number Diamond */}
+              <div className='relative z-10 flex h-10 w-10 shrink-0 items-center justify-center'>
+                {/* Only the shape is rotated, so the number stays upright */}
+                <span
+                  aria-hidden='true'
+                  className='bg-primary ring-primary-dark absolute size-7 rotate-45 rounded-xs ring-4'
+                />
+                <span className='text-background relative font-bold'>
+                  {step.number}
+                </span>
               </div>
 
               {/* Vertical line — only if NOT last */}
               {index !== PROCESS_STEPS.length - 1 && (
-                <div className='bg-primary/40 absolute top-10 left-5 h-full w-0.75'></div>
+                <div
+                  aria-hidden='true'
+                  className='bg-primary/40 absolute top-10 -bottom-6 left-5 w-0.75 -translate-x-1/2'
+                />
               )}
 
               <div>
