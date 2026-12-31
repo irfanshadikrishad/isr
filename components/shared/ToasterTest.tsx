@@ -22,7 +22,7 @@ const mockRequest = (shouldFail = false): Promise<string> =>
 
 export default function ToasterTest() {
   return (
-    <section className='mt-4 flex items-center gap-2'>
+    <section className='mt-4 flex flex-wrap items-center gap-2'>
       <Button
         title='success'
         type='button'
