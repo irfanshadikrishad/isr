@@ -39,7 +39,7 @@ export default function Modal({
       onClose={(event) => {
         if (!event.currentTarget.open) on_close()
       }}
-      className='bg-background text-foreground border-foreground-lite/25 m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-y-auto overscroll-contain rounded-md border p-5 backdrop:bg-black/60'
+      className='bg-background text-foreground border-foreground-lite/10 m-auto max-h-[90dvh] w-[min(32rem,calc(100%-2rem))] overflow-y-auto overscroll-contain rounded-md border p-5 backdrop:bg-black/60'
     >
       <h2 id={title_id} className='mb-4 text-lg font-semibold'>
         {title}

@@ -11,12 +11,18 @@ import {
   type ProjectInput,
   type ProjectLinkType,
 } from '@/types/projects'
-import { FolderCog, FolderMinus, LinkHorizontalOff } from 'lucide-react'
+import {
+  Check,
+  FolderCog,
+  FolderMinus,
+  LinkHorizontalOff,
+  X,
+} from 'lucide-react'
 import Image from 'next/image'
 import { useState, useTransition } from 'react'
 
 const field =
-  'w-full rounded border border-foreground-lite/25 bg-transparent px-3 py-2 outline-none'
+  'w-full rounded border border-foreground-lite/15 bg-transparent px-3 py-2 outline-none'
 const button =
   'rounded border border-foreground-lite/20 px-3 py-1.5 text-sm disabled:opacity-50 cursor-pointer'
 
@@ -282,17 +288,25 @@ export default function ProjectRow({
             {error_message}
 
             <div className='flex justify-end gap-2'>
-              <button
+              <Button
+                variant='secondary'
                 type='button'
                 disabled={pending}
-                className={button}
+                icon={X}
+                iconPosition='left'
                 onClick={close}
               >
                 Cancel
-              </button>
-              <button type='submit' disabled={pending} className={button}>
+              </Button>
+              <Button
+                variant='secondary'
+                icon={Check}
+                iconPosition='left'
+                type='submit'
+                disabled={pending}
+              >
                 {pending ? 'saving…' : 'save changes'}
-              </button>
+              </Button>
             </div>
           </form>
         </Modal>
