@@ -82,11 +82,7 @@ export default function AdminBlogs() {
             <Button title='retry' variant='secondary' onClick={reload} />
           </div>
         )}
-        {loading && (
-          <p role='status' className='mt-4'>
-            <Loader />
-          </p>
-        )}
+        {loading && <Loader />}
         {!loading && !error && data?.total === 0 && (
           <p className='text-foreground-lite mt-4'>No blogs yet.</p>
         )}
