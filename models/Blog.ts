@@ -1,15 +1,29 @@
-import { model, models, Schema } from 'mongoose'
+import {
+  type InferSchemaType,
+  type Model,
+  model,
+  models,
+  Schema,
+} from 'mongoose'
 import slugify from 'slugify'
+
+const SLUG_MAX_LENGTH = 60
 
 const blogSchema = new Schema(
   {
     slug: {
       type: String,
-      required: true,
+      required: [
+        true,
+        'slug could not be generated, use letters or numbers in the title',
+      ],
       lowercase: true,
       unique: true,
       index: true,
-      maxlength: [60, 'slug length is 60chars maximum'],
+      maxlength: [
+        SLUG_MAX_LENGTH,
+        `slug length is ${SLUG_MAX_LENGTH}chars maximum`,
+      ],
     },
     title: {
       type: String,
@@ -41,18 +55,22 @@ const blogSchema = new Schema(
   { timestamps: true }
 )
 
-blogSchema.pre('save', function () {
+// Runs before validation so that `required` and `maxlength` see the slug.
+blogSchema.pre('validate', function () {
   // Generate slug only on creation (or if one is somehow missing).
   // Never regenerate on title updates — the slug must stay stable
   // so existing URLs keep working.
   // — @irfanshadikrishad
-  if (this.isNew || !this.slug) {
-    this.slug = slugify(this.title, {
-      lower: true,
-      strict: true,
-      trim: true,
-    })
+  if ((this.isNew || !this.slug) && this.title) {
+    // slugify can expand characters ("&" -> "and"), so cap the length
+    this.slug = slugify(this.title, { lower: true, strict: true, trim: true })
+      .slice(0, SLUG_MAX_LENGTH)
+      .replace(/-+$/, '')
   }
 })
 
-export const Blog = models.Blog || model('Blog', blogSchema)
+export type BlogDocument = InferSchemaType<typeof blogSchema>
+
+export const Blog =
+  (models.Blog as Model<BlogDocument>) ||
+  model<BlogDocument>('Blog', blogSchema)

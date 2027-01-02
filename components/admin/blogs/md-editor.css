@@ -1,0 +1,14 @@
+/* Maps the editor's colors to the app theme (light and dark) */
+.blog-editor.blog-editor .w-md-editor,
+.blog-editor.blog-editor .wmde-markdown,
+.blog-editor.blog-editor .wmde-markdown-var {
+  --color-canvas-default: var(--color-background, var(--background, Canvas));
+  --color-canvas-subtle: color-mix(in srgb, currentColor 6%, transparent);
+  --color-fg-default: var(--color-foreground, var(--foreground, CanvasText));
+  --color-border-default: color-mix(in srgb, currentColor 15%, transparent);
+  --color-border-muted: color-mix(in srgb, currentColor 10%, transparent);
+  --color-neutral-muted: color-mix(in srgb, currentColor 12%, transparent);
+  --md-editor-background-color: var(--color-canvas-default);
+  --md-editor-box-shadow-color: var(--color-border-default);
+  color: var(--color-fg-default);
+}
